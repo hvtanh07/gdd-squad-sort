@@ -1403,7 +1403,7 @@ function view(l){
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
       [N.el1,popup('Move the buddies in front<br>to reveal its color.','Đưa các buddy phía trước ra<br>để hiện màu của nó.'),lvl(10)],
-      [N.el2,popup('Complete the matching color to open the house<br>and free the characters inside.','Hoàn thành màu tương ứng để mở nhà<br>và giải cứu các nhân vật bên trong.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)],
+      [N.el2,popup('Complete the matching color<br>to open the house.','Hoàn thành màu tương ứng<br>để mở nhà.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)],
       [N.el3,popup('Complete squads<br>to break the ice.','Hoàn thành squad<br>để phá băng.'),tbd],
       [N.el4,popup('Buddies of this color<br>cannot enter here.','Buddy màu này<br>không thể vào đây.'),tbd]
     ]);
@@ -1737,7 +1737,8 @@ function view(l){
     day(t('30 Nov 2026','30/11/2026'),
       ent(t('Tutorial text','Nội dung hướng dẫn'),ul([
         t(`New booster popups: ${P.bo1} “Reverse your last move”, ${P.bo2} “Shuffle a container”, ${P.bo3} “Remove a color squad”.`,`Popup công cụ mới: ${P.bo1} “Reverse your last move”, ${P.bo2} “Shuffle a container”, ${P.bo3} “Remove a color squad”.`),
-        t(`Added element popups for ${P.el1}, ${P.el3} and ${P.el4}, in the same short style as earlier games.`,`Thêm popup cho ${P.el1}, ${P.el3} và ${P.el4}, cùng kiểu câu ngắn như các game trước.`)
+        t(`Added element popups for ${P.el1}, ${P.el3} and ${P.el4}, in the same short style as earlier games.`,`Thêm popup cho ${P.el1}, ${P.el3} và ${P.el4}, cùng kiểu câu ngắn như các game trước.`),
+        t(`Shortened the ${P.el2} popup to “Complete the matching color / to open the house.”`,`Rút gọn popup ${P.el2} thành “Complete the matching color / to open the house.”`)
       ]))+
       ent(t('New elements','Yếu tố mới'),ul([
         t(`Added ${P.el3}: a whole container is frozen with a counter; each squad clear drops it by 1, and at 0 the ice breaks.`,`Thêm ${P.el3}: cả container bị đóng băng kèm số đếm; mỗi squad biến mất làm số giảm 1, về 0 thì băng vỡ.`),
