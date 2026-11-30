@@ -810,6 +810,40 @@ const DEMOS={
       ['.hopen','opacity',[[0,0],[3.0,0],[3.3,1]]],
       ...puffTracks(2.4)
     ]},
+  lockedTube:{D:6.4, /* the last green buddy walks in, the green squad clears, the counter on the Locked Container drops to 0 and the ice breaks */
+    svg:()=>`<g class="gsq">${tube(20,6,4)+bud(26,10,3,0)+bud(26,44,3,0)+bud(26,78,3,1)}</g>`+
+      `<g class="gin">${bud(26,112,3,1)}</g>`+
+      tube(120,6,4)+bud(126,10,5,0)+bud(126,44,1,0)+bud(126,78,2,0)+
+      `<g class="frz">${bud(126,112,4,0)}</g><g class="thaw" style="opacity:0">${bud(126,112,4,1)}</g>`+
+      `<g class="icebox"><rect class="veil" x="120" y="6" width="42" height="142" rx="10"/><rect class="ice" x="120" y="6" width="42" height="142" rx="10"/><text class="qmark" x="141" y="64" dy=".35em">❄</text></g>`+
+      cdBadge(162,8)+floorRow(20,160,5)+puff(41,80)+puff(141,80),
+    tracks:()=>[
+      ['.gin','transform',[[0,T(64,48)],[.6,T(64,48)],[1.2,T(0,48)],[1.6,T(0,0)]]],
+      ['.gsq','transform',[[1.8,T(0,0)],[2.0,T(0,-5)],[2.2,T(0,0)]]],
+      ['.gsq','opacity',[[0,1],[2.4,1],[2.6,0]]],['.gin','opacity',[[0,1],[2.4,1],[2.6,0]]],
+      ['.cdg .v0','opacity',[[0,0]]],
+      ['.cdg .v1','opacity',[[0,1],[2.6,1],[2.72,0]]],
+      ['.cdg .v2','opacity',[[0,0],[2.6,0],[2.72,1],[3.1,1],[3.3,0]]],
+      ['.icebox','opacity',[[0,1],[3.1,1],[3.4,0]]],['.cdg','opacity',[[0,1],[3.1,1],[3.4,0]]],
+      ['.frz','opacity',[[0,1],[3.3,1],[3.45,0]]],['.thaw','opacity',[[0,0],[3.3,0],[3.45,1]]],
+      ...puffTracks(2.4)
+    ]},
+  restrictedTube:{D:6.4, /* the red group is blocked by the red Restricted Container, then walks into the other container and completes the red squad */
+    svg:()=>tube(20,6,4)+`<g class="rsq">${bud(26,10,1,0)+bud(26,44,1,1)}</g>`+
+      tube(120,6,4)+bud(126,10,4,0)+bud(126,44,4,1)+
+      `<g class="ban"><circle cx="141" cy="128" r="13" fill="#fff"/><circle class="f1" cx="141" cy="128" r="11"/><rect x="133" y="125.5" width="16" height="5" rx="2" fill="#fff"/></g>`+
+      floorRow(20,160,5)+`<g class="rg"><g class="rg1">${bud(58,162,1,1)}</g><g class="rg2">${bud(94,162,1,1)}</g></g>`+
+      tap(141,100)+puff(41,80),
+    tracks:()=>[
+      ...tapTracks(.6),
+      ['.rg','transform',[[1.0,T(0,0)],[1.1,T(-4,0)],[1.2,T(4,0)],[1.3,T(-4,0)],[1.4,T(0,0)]]],
+      ['.ban','opacity',[[0,1],[1.0,1],[1.1,.35],[1.2,1],[1.3,.35],[1.4,1]]],
+      ['.rg1','transform',[[2.0,T(0,0)],[2.4,T(-32,0)],[2.9,T(-32,-50)]]],
+      ['.rg2','transform',[[2.2,T(0,0)],[2.7,T(-68,0)],[3.3,T(-68,-84)]]],
+      ['.rsq','transform',[[3.4,T(0,0)],[3.6,T(0,-5)],[3.8,T(0,0)]]],
+      ['.rsq','opacity',[[0,1],[4.0,1],[4.2,0]]],['.rg','opacity',[[0,1],[4.0,1],[4.2,0]]],
+      ...puffTracks(4.0)
+    ]},
   removeSquad:{D:6.4, /* the player taps Remove, then the red front buddy: the other colors in its container swap with reds, the container fills with red and clears */
     svg:()=>tube(14,6,4)+tube(114,6,4)+
       `<g class="ra">${bud(20,44,1,0)+bud(20,112,1,1)}</g>`+
@@ -970,11 +1004,11 @@ function view(l){
 
   /* names reused across sections: rename to the game's elements and boosters, add or remove keys as needed */
   const N={
-    el1:nm('Hidden buddy','Buddy ẩn'),el2:nm('House','Ngôi nhà'),
+    el1:nm('Hidden buddy','Buddy ẩn'),el2:nm('House','Ngôi nhà'),el3:nm('Locked Container','Locked Container'),el4:nm('Restricted Container','Restricted Container'),
     bo1:nm('Undo','Hoàn tác'),bo2:nm('Shuffle','Xáo trộn'),bo3:nm('Remove','Remove')
   };
   const P={ /* plain names for running text and tables */
-    el1:t('Hidden buddy','Buddy ẩn'),el2:t('House','Ngôi nhà'),
+    el1:t('Hidden buddy','Buddy ẩn'),el2:t('House','Ngôi nhà'),el3:t('Locked Container','Locked Container'),el4:t('Restricted Container','Restricted Container'),
     bo1:t('Undo','Hoàn tác'),bo2:t('Shuffle','Xáo trộn'),bo3:t('Remove','Remove')
   };
   const withEl=t('With elements','Khi gặp yếu tố đặc biệt');
@@ -984,6 +1018,8 @@ function view(l){
   /* ===== 1. Game mechanics ===== */
   /* PER GAME: 1.1, 1.2, 1.4 and 1.5 describe this game's own rules. */
   const inf=t('Inferred, not seen in the videos.','Suy luận, chưa thấy trong video.');
+  const prop=t('Proposed detail, to confirm.','Chi tiết đề xuất, cần xác nhận.');
+  const noLv=t('Unlock level TBD','Màn mở chưa chốt');
   B['gameplay-overview']=
     ent(t('How it plays','Cách chơi'),ul([
       t(`Each level has containers above and below a small Center Floor. Every container holds up to 4 buddies, mixed by color.`,
@@ -1215,6 +1251,8 @@ function view(l){
     shuffle:t('The queues mix, and a box that matches the conveyor comes to the top.','Các hàng chờ được xáo lại, một hộp hợp màu với băng chuyền được đưa lên đầu.'),
     magnet:t('The player taps a box in a slot. It pulls in its matching items, clears and frees the slot.','Người chơi chạm vào một hộp trong ô. Hộp hút hết vật phẩm cùng màu, biến mất và nhường lại ô.'),
     house:t('The last blue buddy walks in and the blue squad clears. The blue house opens and its buddies come out as a normal container.','Buddy xanh dương cuối cùng đi vào và squad xanh dương biến mất. Nhà xanh dương mở cửa, các buddy bên trong lộ ra như một container thường.'),
+    lockedTube:t('The last green buddy walks in and the green squad clears. The counter on the Locked Container drops to 0, the ice breaks and the container works as normal. The number is an example.','Buddy xanh lá cuối cùng đi vào và squad xanh lá biến mất. Số đếm trên Locked Container về 0, băng vỡ và container hoạt động bình thường. Con số chỉ là ví dụ.'),
+    restrictedTube:t('The player taps the red Restricted Container with the red group: the group shakes and stays. The reds then walk into the other container and complete the red squad.','Người chơi chạm Restricted Container đỏ khi đang chọn nhóm đỏ: nhóm rung lên và đứng yên. Sau đó các buddy đỏ đi vào container còn lại và hoàn thành squad đỏ.'),
     hiddenBuddy:t('The red buddies walk out. The ? buddy is now in front and shows its color.','Hai buddy đỏ đi ra. Buddy ? giờ đứng đầu và hiện màu.'),
     undo:t('A buddy walks out. The player taps Undo and the move rewinds.','Một buddy đi ra. Người chơi chạm Hoàn tác và nước đi được tua lại.'),
     removeSquad:t('The player taps Remove, then the red front buddy. Blue and yellow in its container swap with reds from the other container, the container is full of red and clears.','Người chơi chạm Remove, rồi chạm buddy đỏ đứng đầu. Buddy xanh dương và vàng trong container đó đổi chỗ với buddy đỏ ở container kia, container đầy màu đỏ và biến mất.'),
@@ -1246,6 +1284,24 @@ function view(l){
       t(`Buddies of the house’s own color are never locked inside it, so the house can always be opened. `,`Buddy cùng màu với ngôi nhà không bao giờ bị nhốt trong chính nó, nên nhà luôn mở được. `)+`<i>${inf}</i>`,
       `<b>${t('Fail-safe','Chống kẹt')}:</b> ${t('the 4 buddies needed to open a house must never all be locked in other closed houses.','4 buddy cần để mở một nhà không bao giờ được bị nhốt hết trong các nhà khác đang đóng.')} <a href="#lock-fail-safe">${t('See “Fail-safe”.','Xem mục “Cơ chế chống kẹt”.')}</a>`
     ]),unlock(20),demo('house'))+
+    ent(N.el3,ul([
+      t(`A whole container is frozen under ice. A counter sits on the ice.`,`Cả một container bị đóng băng. Trên lớp băng có số đếm.`),
+      t(`While frozen, it cannot be selected and no buddy can enter it. The buddies inside can be seen but stay asleep.`,`Khi còn đóng băng, không chọn được và không buddy nào đi vào được. Vẫn thấy các buddy bên trong nhưng chúng vẫn ngủ.`),
+      t(`Each time a squad clears anywhere on the board, the counter drops by 1. `,`Mỗi lần một squad biến mất ở bất kỳ đâu trên bàn chơi, số đếm giảm 1. `)+`<i>${prop}</i>`,
+      t(`At 0 the ice breaks and it becomes a normal container. The buddy nearest the opening wakes up and can be selected.`,`Về 0 thì băng vỡ và nó thành container thường. Buddy gần cửa nhất thức dậy và chọn được.`),
+      t(`Start value of the counter: TBD, set per level.`,`Giá trị ban đầu của số đếm: Chưa chốt, đặt theo từng màn.`),
+      t(`It can hold buddies of any color, including the last buddies a squad needs.`,`Bên trong có thể có buddy màu bất kỳ, kể cả buddy cuối cùng mà một squad đang cần.`),
+      fsLine('the counter must never be higher than the number of squads that can clear without the buddies inside the frozen containers.','số đếm không bao giờ được lớn hơn số squad có thể hoàn thành mà không cần tới các buddy nằm trong container đang đóng băng.')
+    ]),noLv,demo('lockedTube'))+
+    ent(N.el4,ul([
+      t(`A container with a no-entry sign of one color at its opening. Each Restricted Container blocks one color only.`,`Container có biển cấm một màu ở cửa. Mỗi Restricted Container chỉ chặn đúng một màu.`),
+      t(`Buddies of the blocked color can never enter it. Tapping it with a group of that color selected does nothing: the group shakes and the sign flashes.`,`Buddy của màu bị chặn không bao giờ đi vào được. Chạm vào nó khi đang chọn nhóm màu đó thì không có gì xảy ra: nhóm rung lên và biển cấm nhấp nháy.`),
+      t(`All other colors follow the normal entry rule.`,`Các màu khác vào theo luật vào cửa bình thường.`),
+      t(`It can still be selected: its front group walks out as usual.`,`Vẫn chọn được: nhóm đứng đầu đi ra như bình thường.`),
+      t(`The block lasts the whole level. `,`Lệnh chặn giữ nguyên suốt màn. `)+`<i>${prop}</i>`,
+      t(`Level design never places buddies of the blocked color inside it at the start. `,`Khi thiết kế màn, không đặt buddy của màu bị chặn bên trong nó lúc bắt đầu. `)+`<i>${prop}</i>`,
+      fsLine('every color must always have at least one container it is allowed to enter, so its squad can still be completed.','mỗi màu luôn phải có ít nhất một container được phép đi vào, để squad màu đó vẫn hoàn thành được.')
+    ]),noLv,demo('restrictedTube'))+
     ent(nm('Fail-safe','Cơ chế chống kẹt'),ul([
       t(`No element counts down on player actions. A level gets stuck when the floor is full and no group fits any container, or when houses block each other.`,
         `Không có yếu tố nào đếm ngược theo thao tác. Màn bị kẹt khi sân kín và không nhóm nào vào được container nào, hoặc khi các ngôi nhà chặn lẫn nhau.`),
@@ -1270,7 +1326,7 @@ function view(l){
       t(`Mixes the buddies between containers so that new groups form at the fronts. `,`Trộn các buddy giữa các container để tạo nhóm mới ở đầu. `)+`<i>${inf}</i>`,
       t(`Buddies on the floor stay where they are. `,`Buddy trên sân giữ nguyên chỗ. `)+`<i>${inf}</i>`,
       t(`Effect and exact rules: TBD, not used in the videos.`,`Hiệu ứng và quy tắc chính xác: Chưa chốt, video chưa có cảnh dùng.`),
-      withEl+':'+ul([t(`${P.el1}: TBD.`,`${P.el1}: Chưa chốt.`)])
+      withEl+':'+ul([t(`${P.el1}: TBD.`,`${P.el1}: Chưa chốt.`),t(`${P.el3}: buddies inside a frozen container are not mixed. `,`${P.el3}: buddy trong container đang đóng băng không bị trộn. `)+`<i>${prop}</i>`,t(`${P.el4}: never puts its blocked color inside it. `,`${P.el4}: không bao giờ đưa màu bị chặn vào trong nó. `)+`<i>${prop}</i>`])
     ]),unlockB(11),demo('shuffleTubes'))+
     ent(N.bo3,ul([
       t(`The strongest booster: it fills one container with a whole squad of one color and clears it at once.`,`Công cụ mạnh nhất: lấp đầy một container bằng cả squad một màu và xóa ngay.`),
@@ -1287,7 +1343,9 @@ function view(l){
       t(`Cannot be used while a group is selected or a move is playing; tapping it again before picking a buddy cancels it.`,`Không dùng được khi đang chọn nhóm hoặc khi nước đi đang chạy; chạm lại nút trước khi chọn buddy để hủy.`),
       withEl+':'+ul([
         t(`${P.el1}: cannot be tapped while hidden. A hidden buddy of the chosen color can be swapped in; it reveals and clears with the squad. A hidden buddy of another color in the target container is swapped out and stays hidden. `,`${P.el1}: không chạm được khi còn ẩn. Buddy ẩn đúng màu được chọn vẫn được đổi vào, hiện màu và biến mất cùng squad. Buddy ẩn khác màu trong container đích bị đổi ra và vẫn ẩn. `)+`<i>${inf}</i>`,
-        t(`${P.el2}: a closed house cannot be the target. Buddies inside a closed house are not swapped. `,`${P.el2}: nhà đang đóng không làm container đích được. Buddy bên trong nhà đang đóng không bị đổi. `)+`<i>${inf}</i>`
+        t(`${P.el2}: a closed house cannot be the target. Buddies inside a closed house are not swapped. `,`${P.el2}: nhà đang đóng không làm container đích được. Buddy bên trong nhà đang đóng không bị đổi. `)+`<i>${inf}</i>`,
+        t(`${P.el3}: a frozen container cannot be the target. Buddies inside it are not swapped. `,`${P.el3}: container đang đóng băng không làm container đích được. Buddy bên trong không bị đổi. `)+`<i>${prop}</i>`,
+        t(`${P.el4}: it is never the target for its blocked color. `,`${P.el4}: không bao giờ làm container đích cho màu bị chặn. `)+`<i>${prop}</i>`
       ]),
       t(`Booster strength order: ${P.bo1} weak, ${P.bo2} medium, ${P.bo3} strong (remote config ids weak / medium / strong).`,`Thứ tự sức mạnh: ${P.bo1} yếu, ${P.bo2} vừa, ${P.bo3} mạnh (id trong cấu hình từ xa: weak / medium / strong).`)
     ]),[t('Unlock level TBD','Màn mở chưa chốt'),t(`3 free`,`Tặng 3 lượt`)],demo('removeSquad'));
@@ -1345,7 +1403,9 @@ function view(l){
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
       [N.el1,tbd,lvl(10)],
-      [N.el2,popup('Complete the matching color to open the house<br>and free the characters inside.','Hoàn thành màu tương ứng để mở nhà<br>và giải cứu các nhân vật bên trong.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)]
+      [N.el2,popup('Complete the matching color to open the house<br>and free the characters inside.','Hoàn thành màu tương ứng để mở nhà<br>và giải cứu các nhân vật bên trong.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)],
+      [N.el3,tbd,tbd],
+      [N.el4,tbd,tbd]
     ]);
 
   /* PER GAME: one row per booster */
@@ -1362,7 +1422,9 @@ function view(l){
     [1,t('First tutorial','Hướng dẫn đầu tiên'),'ftue','ftue-steps','FTUE'],
     [5,P.bo1,'boost','booster-mechanics'],[10,P.el1,'elem','elements-mechanics'],
     [11,P.bo2,'boost','booster-mechanics'],[20,P.el2,'elem','elements-mechanics'],
-    [t('TBD','Chưa chốt'),P.bo3,'boost','booster-mechanics']
+    [t('TBD','Chưa chốt'),P.bo3,'boost','booster-mechanics'],
+    [t('TBD','Chưa chốt'),P.el3,'elem','elements-mechanics'],
+    [t('TBD','Chưa chốt'),P.el4,'elem','elements-mechanics']
   ];
   B['ftue--tutorial:after']=`<div class="glance">
     <h4>${t('Unlock order at a glance','Thứ tự mở khóa theo màn')}</h4>
@@ -1397,7 +1459,9 @@ function view(l){
   const an=t('Animation','Chuyển động'),look=t('Look','Hình ảnh');
   B['element-object-concept']=
     ent(N.el1,params([[look,t('Dark grey stone cube with small “?” marks.','Khối đá xám đậm có các dấu “?” nhỏ.')],[an,t('The stone shell drops away and the colored buddy shows. Exact effect: TBD.','Lớp đá rơi ra và buddy có màu hiện ra. Hiệu ứng chính xác: Chưa chốt.')]]))+
-    ent(N.el2,params([[look,t('A tall house in one buddy color, wooden plank walls, a small window at the top and a cream base with a door of the same color.','Ngôi nhà cao một màu buddy, tường ván gỗ, cửa sổ nhỏ phía trên và chân nhà màu kem có cửa cùng màu.')],[an,t('The matching squad clears, the door swings open with sparkles, the walls lift away and the buddies inside wake up. Exact effect: TBD.','Squad cùng màu biến mất, cửa bật mở kèm lấp lánh, tường nhà nhấc lên và các buddy bên trong thức dậy. Hiệu ứng chính xác: Chưa chốt.')]]));
+    ent(N.el2,params([[look,t('A tall house in one buddy color, wooden plank walls, a small window at the top and a cream base with a door of the same color.','Ngôi nhà cao một màu buddy, tường ván gỗ, cửa sổ nhỏ phía trên và chân nhà màu kem có cửa cùng màu.')],[an,t('The matching squad clears, the door swings open with sparkles, the walls lift away and the buddies inside wake up. Exact effect: TBD.','Squad cùng màu biến mất, cửa bật mở kèm lấp lánh, tường nhà nhấc lên và các buddy bên trong thức dậy. Hiệu ứng chính xác: Chưa chốt.')]]))+
+    ent(N.el3,params([[look,t('A normal container covered by a block of light-blue ice, with a counter badge on top. The buddies show through the ice.','Container thường bị phủ một khối băng xanh nhạt, có huy hiệu số đếm phía trên. Nhìn xuyên băng thấy các buddy.')],[an,t('Each squad clear cracks the ice a little more. At 0 it shatters into ice shards and the front buddy wakes up. Exact effect: TBD.','Mỗi lần có squad biến mất, băng nứt thêm. Về 0 thì băng vỡ thành mảnh vụn và buddy đứng đầu thức dậy. Hiệu ứng chính xác: Chưa chốt.')]]))+
+    ent(N.el4,params([[look,t('A normal container with a round no-entry sign in the blocked color at its opening.','Container thường có biển cấm tròn mang màu bị chặn ở cửa.')],[an,t('When a group of the blocked color tries to enter, the sign flashes and the group shakes in place. Exact effect: TBD.','Khi nhóm màu bị chặn cố đi vào, biển cấm nhấp nháy và nhóm rung tại chỗ. Hiệu ứng chính xác: Chưa chốt.')]]));
 
   B['booster-object-concept']=
     ent(N.bo1,params([[look,t('Yellow curved arrow on a green button, red count badge.','Mũi tên cong màu vàng trên nút xanh lá, huy hiệu đếm màu đỏ.')],[an,t('Full-screen “◀◀ REW” tape rewind with chevrons; the last move plays backwards.','Hiệu ứng tua băng “◀◀ REW” toàn màn hình với các mũi tên; nước vừa đi chạy ngược lại.')]]))+
@@ -1421,6 +1485,9 @@ function view(l){
     ['Squad Complete','core',t('A container fills with 4 of one color and clears','Container đủ 4 buddy cùng màu và biến mất'),2],
     ['Hidden Reveal','el',t('A hidden buddy shows its color','Buddy ẩn hiện màu'),1],
     ['House Open','el',t('A house opens after its matching squad clears','Ngôi nhà mở cửa sau khi squad cùng màu biến mất'),2],
+    ['Ice Crack','el',t('The counter on a Locked Container drops','Số đếm trên Locked Container giảm'),1],
+    ['Ice Break','el',t('A Locked Container breaks free at 0','Locked Container vỡ băng khi về 0'),2],
+    ['Entry Blocked','el',t('A group tries to enter a Restricted Container of its color','Một nhóm cố đi vào Restricted Container chặn màu của nó'),1],
     ['Undo','bo',t('Undo rewinds the last move (tape rewind sound)','Hoàn tác tua lại nước vừa đi (tiếng tua băng)'),1],
     ['Shuffle','bo',t('Shuffle mixes the buddies','Xáo trộn trộn lại các buddy'),2],
     ['Remove','bo',t('Remove: buddies swap, the container fills and the squad clears','Remove: buddy đổi chỗ, container được lấp đầy và squad biến mất'),3]
@@ -1667,6 +1734,12 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('30 Nov 2026','30/11/2026'),
+      ent(t('New elements','Yếu tố mới'),ul([
+        t(`Added ${P.el3}: a whole container is frozen with a counter; each squad clear drops it by 1, and at 0 the ice breaks.`,`Thêm ${P.el3}: cả container bị đóng băng kèm số đếm; mỗi squad biến mất làm số giảm 1, về 0 thì băng vỡ.`),
+        t(`Added ${P.el4}: a container that blocks one color from entering.`,`Thêm ${P.el4}: container chặn một màu không cho đi vào.`),
+        t(`Unlock levels, counter values and popup text: TBD. Added demos, looks, SFX and how ${P.bo2} and ${P.bo3} treat them.`,`Màn mở khóa, giá trị số đếm và nội dung popup: Chưa chốt. Thêm demo, hình ảnh, SFX và cách ${P.bo2}, ${P.bo3} xử lý hai yếu tố này.`)
+      ])))+
     day(t('26 Nov 2026','26/11/2026'),
       ent(t('Skip Level reward','Thưởng khi Bỏ qua màn'),ul([
         t(`Skip Level no longer loses the level reward: the player gets <code>level_win_coin</code> (20 coins). The win screen bonus is still not offered.`,`Bỏ qua màn không còn làm mất phần thưởng của màn: người chơi nhận <code>level_win_coin</code> (20 xu). Vẫn không có thưởng thêm ở màn hình thắng.`)
