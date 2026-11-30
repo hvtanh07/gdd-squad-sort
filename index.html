@@ -1402,19 +1402,19 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,tbd,lvl(10)],
+      [N.el1,popup('Move the buddies in front<br>to reveal its color.','Đưa các buddy phía trước ra<br>để hiện màu của nó.'),lvl(10)],
       [N.el2,popup('Complete the matching color to open the house<br>and free the characters inside.','Hoàn thành màu tương ứng để mở nhà<br>và giải cứu các nhân vật bên trong.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)],
-      [N.el3,tbd,tbd],
-      [N.el4,tbd,tbd]
+      [N.el3,popup('Complete squads<br>to break the ice.','Hoàn thành squad<br>để phá băng.'),tbd],
+      [N.el4,popup('Buddies of this color<br>cannot enter here.','Buddy màu này<br>không thể vào đây.'),tbd]
     ]);
 
   /* PER GAME: one row per booster */
   B['booster-tutorial']=table(t('Booster tutorial','Hướng dẫn công cụ hỗ trợ'),
     [t('Booster','Công cụ'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn'),t('Free boosters','Số lượt tặng')],
     [
-      [N.bo1,popup('Tap to undo<br>your last move','Chạm để hoàn tác<br>nước vừa đi')+' '+t('(after the first move; arrow and a “Free” tag on the button)','(sau nước đi đầu tiên; mũi tên và nhãn “Free” trên nút)'),lvl(5),lvl(3)],
-      [N.bo2,tbd,lvl(11),lvl(3)],
-      [N.bo3,popup('Tap a buddy to fill its container<br>with that color and clear it!','Chạm một buddy để lấp đầy container<br>bằng màu đó và xóa nó!'),tbd,lvl(3)]
+      [N.bo1,popup('Reverse your last move','Đảo ngược nước đi vừa rồi')+' '+t('(after the first move; arrow and a “Free” tag on the button)','(sau nước đi đầu tiên; mũi tên và nhãn “Free” trên nút)'),lvl(5),lvl(3)],
+      [N.bo2,popup('Shuffle a container','Xáo trộn một container'),lvl(11),lvl(3)],
+      [N.bo3,popup('Remove a color squad','Xóa một squad cùng màu'),tbd,lvl(3)]
     ]);
 
   /* PER GAME: every element and booster with its unlock level, sorted by level */
@@ -1735,6 +1735,10 @@ function view(l){
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
     day(t('30 Nov 2026','30/11/2026'),
+      ent(t('Tutorial text','Nội dung hướng dẫn'),ul([
+        t(`New booster popups: ${P.bo1} “Reverse your last move”, ${P.bo2} “Shuffle a container”, ${P.bo3} “Remove a color squad”.`,`Popup công cụ mới: ${P.bo1} “Reverse your last move”, ${P.bo2} “Shuffle a container”, ${P.bo3} “Remove a color squad”.`),
+        t(`Added element popups for ${P.el1}, ${P.el3} and ${P.el4}, in the same short style as earlier games.`,`Thêm popup cho ${P.el1}, ${P.el3} và ${P.el4}, cùng kiểu câu ngắn như các game trước.`)
+      ]))+
       ent(t('New elements','Yếu tố mới'),ul([
         t(`Added ${P.el3}: a whole container is frozen with a counter; each squad clear drops it by 1, and at 0 the ice breaks.`,`Thêm ${P.el3}: cả container bị đóng băng kèm số đếm; mỗi squad biến mất làm số giảm 1, về 0 thì băng vỡ.`),
         t(`Added ${P.el4}: a container that blocks one color from entering.`,`Thêm ${P.el4}: container chặn một màu không cho đi vào.`),
