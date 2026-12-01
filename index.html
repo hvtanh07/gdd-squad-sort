@@ -763,7 +763,7 @@ const DEMOS={
       ['.nq','transform',[[3.3,T(0,0)],[4.0,T(0,-96)]]]
     ]},
   /* ----- Squad Sort demos ----- */
-  hiddenBuddy:{D:6.4, /* the two red buddies walk out, the ? buddy becomes the front and shows its color */
+  hiddenBuddy:{D:6.4, /* the two red ducks walk out, the ? duck becomes the front and shows its color */
     svg:()=>tube(30,6,4)+bud(36,10,7,0)+hidB(36,44,'hd')+`<g class="rv" style="opacity:0">${bud(36,44,2,1)}</g>`+
       `<g class="w1">${bud(36,78,1,1)}</g><g class="w2">${bud(36,112,1,1)}</g>`+
       floorRow(92,150,3)+puff(51,59),
@@ -774,7 +774,7 @@ const DEMOS={
       ['.rv','opacity',[[0,0],[2.5,0],[2.65,1]]],
       ...puffTracks(2.35)
     ]},
-  undo:{D:6, /* a buddy walks out, the player taps Undo, the move rewinds */
+  undo:{D:6, /* a duck walks out, the player taps Undo, the move rewinds */
     svg:()=>tube(30,6,4)+bud(36,44,5,0)+bud(36,78,6,0)+`<g class="u1">${bud(36,112,6,1)}</g>`+
       floorRow(92,150,3)+boostBtn(150,14,'↶')+
       `<g class="rew" style="opacity:0"><rect class="hidbox" x="84" y="70" width="78" height="30" rx="8"/><text class="qmark" x="123" y="85" dy=".35em">◀◀ REW</text></g>`+
@@ -785,7 +785,7 @@ const DEMOS={
       ['.rew','opacity',[[0,0],[2.6,0],[2.7,1],[3.6,1],[3.75,0]]],
       ['.u1','transform',[[2.8,T(66,40)],[3.3,T(0,40)],[3.6,T(0,0)]]]
     ]},
-  shuffleTubes:{D:5.6, /* the player taps Shuffle, then picks a container: a tornado mixes the buddies inside that container */
+  shuffleTubes:{D:5.6, /* the player taps Shuffle, then picks a container: a tornado mixes the ducks inside that container */
     svg:()=>tube(30,6,4)+tube(120,6,4)+bud(126,10,5,0)+bud(126,44,5,0)+bud(126,78,6,0)+bud(126,112,6,1)+
       `<g class="old">${bud(36,10,2,0)+bud(36,44,4,0)+bud(36,78,2,0)+bud(36,112,1,1)}</g>`+
       `<g class="new" style="opacity:0">${bud(36,10,1,0)+bud(36,44,4,0)+bud(36,78,2,0)+bud(36,112,2,1)}</g>`+
@@ -797,7 +797,7 @@ const DEMOS={
       ...puffTracks(1.5),
       ['.new','opacity',[[0,0],[1.8,0],[2.1,1]]]
     ]},
-  house:{D:6.4, /* the last blue buddy walks in, the blue squad clears, the blue house opens and frees its buddies */
+  house:{D:6.4, /* the last blue duck walks in, the blue squad clears, the blue house opens and frees its ducks */
     svg:()=>`<g class="hsq2">${tube(20,6,4)+bud(26,10,2,0)+bud(26,44,2,0)+bud(26,78,2,1)}</g>`+
       `<g class="hin">${bud(26,112,2,1)}</g>`+
       `<g class="hopen" style="opacity:0">${tube(120,6,4)+bud(126,10,5,0)+bud(126,44,1,0)+bud(126,78,7,0)+bud(126,112,1,1)}</g>`+
@@ -811,7 +811,7 @@ const DEMOS={
       ['.hopen','opacity',[[0,0],[3.0,0],[3.3,1]]],
       ...puffTracks(2.4)
     ]},
-  lockedTube:{D:6.4, /* the last green buddy walks in, the green squad clears, the counter on the Locked Container drops to 0 and the ice breaks */
+  lockedTube:{D:6.4, /* the last green duck walks in, the green squad clears, the counter on the Locked Container drops to 0 and the ice breaks */
     svg:()=>`<g class="gsq">${tube(20,6,4)+bud(26,10,3,0)+bud(26,44,3,0)+bud(26,78,3,1)}</g>`+
       `<g class="gin">${bud(26,112,3,1)}</g>`+
       tube(120,6,4)+bud(126,10,5,0)+bud(126,44,1,0)+bud(126,78,2,0)+
@@ -845,7 +845,7 @@ const DEMOS={
       ['.rsq','opacity',[[0,1],[4.0,1],[4.2,0]]],['.rg','opacity',[[0,1],[4.0,1],[4.2,0]]],
       ...puffTracks(4.0)
     ]},
-  removeSquad:{D:6.4, /* the player taps Remove, then the red front buddy: the other colors in its container swap with reds, the container fills with red and clears */
+  removeSquad:{D:6.4, /* the player taps Remove, then the red front duck: the other colors in its container swap with reds, the container fills with red and clears */
     svg:()=>tube(14,6,4)+tube(114,6,4)+
       `<g class="ra">${bud(20,44,1,0)+bud(20,112,1,1)}</g>`+
       `<g class="sb1">${bud(20,10,2,0)}</g><g class="sy1">${bud(20,78,4,0)}</g>`+
@@ -862,14 +862,19 @@ const DEMOS={
       ...puffTracks(3.4)
     ]}
 };
-/* Squad Sort drawing helpers: a buddy is a jelly cube with a face (front, awake) or without (asleep, further back) */
+/* Squad Sort drawing helpers: each piece is a duck, eyes open (front, awake) or closed (asleep, further back) */
 function bud(x,y,c,face,w,h){
   w=w||30;h=h||30;
-  let s=`<rect class="f${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><rect class="lip" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><rect class="f${c}" x="${x}" y="${y}" width="${w}" height="${h-4}" rx="8"/>`;
+  const hx=x+w*.42,hy=y+h*.36,hr=w*.3,by=y+h*.42;
+  let s=`<rect class="f${c}" x="${x}" y="${by}" width="${w}" height="${h-h*.42}" rx="${w*.3}"/><rect class="lip" x="${x}" y="${by}" width="${w}" height="${h-h*.42}" rx="${w*.3}"/><rect class="f${c}" x="${x}" y="${by}" width="${w}" height="${h-h*.42-3}" rx="${w*.3}"/>`+
+    `<path class="f${c}" d="M${x+w*.06},${by+4} q-${w*.12},-${h*.16} ${w*.08},-${h*.12}z"/>`+
+    `<circle class="f${c}" cx="${hx}" cy="${hy}" r="${hr}"/>`+
+    `<path d="M${hx+hr*.72},${hy+hr*.05} l${w*.26},${h*.05} l-${w*.26},${h*.09}z" fill="#F5A524" stroke="#C97C10" stroke-width=".8" stroke-linejoin="round"/>`;
+  const e1=hx-hr*.42,e2=hx+hr*.3,ey=hy-hr*.1;
   if(face){
-    const e1=x+w*.32,e2=x+w*.68,ey=y+h*.42;
-    s+=`<circle cx="${e1}" cy="${ey}" r="4" fill="#fff"/><circle cx="${e2}" cy="${ey}" r="4" fill="#fff"/><circle cx="${e1+.6}" cy="${ey+.6}" r="2" fill="#1d1d2b"/><circle cx="${e2+.6}" cy="${ey+.6}" r="2" fill="#1d1d2b"/>`+
-       `<path d="M${x+w*.38},${y+h*.68} q${w*.12},4 ${w*.24},0" fill="none" stroke="#1d1d2b" stroke-width="1.6" stroke-linecap="round"/>`;
+    s+=`<circle cx="${e1}" cy="${ey}" r="3.4" fill="#fff"/><circle cx="${e2}" cy="${ey}" r="3.4" fill="#fff"/><circle cx="${e1+.6}" cy="${ey+.5}" r="1.8" fill="#1d1d2b"/><circle cx="${e2+.6}" cy="${ey+.5}" r="1.8" fill="#1d1d2b"/>`;
+  }else{
+    s+=`<path d="M${e1-2.6},${ey} q2.6,2.4 5.2,0 M${e2-2.6},${ey} q2.6,2.4 5.2,0" fill="none" stroke="#1d1d2b" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`;
   }
   return s;
 }
@@ -878,7 +883,7 @@ function tube(x,y,n){return `<rect class="trackfill" x="${x}" y="${y}" width="42
 function floorRow(x,y,n){let s='';for(let i=0;i<n;i++)s+=`<rect class="slot" x="${x+i*36}" y="${y}" width="34" height="34" rx="7"/>`;return s;}
 function boostBtn(x,y,g){return `<rect class="f3" x="${x}" y="${y}" width="36" height="36" rx="9"/><text class="qmark" x="${x+18}" y="${y+18}" dy=".35em">${g}</text>`;}
 function fieldSVG(label){
-  /* A: top containers (open at the bottom) · B: Center Floor tiles · C: bottom containers (open at the top) · D: buddies moving and waiting on the floor.
+  /* A: top containers (open at the bottom) · B: Center Floor tiles · C: bottom containers (open at the top) · D: ducks moving and waiting on the floor.
      Loop (HERO.tracks): the red pair leaves top container 1, walks across the floor into bottom container 2, the squad of 4 reds clears. */
   const topCols=[[7,4,0,0],[5,'?','?',2],[4,6,3,3],[2,'?',5,6]];
   const botCols=[[6,7,3,2],[0,0,1,1],[3,1,7,4]];
@@ -1006,11 +1011,11 @@ function view(l){
 
   /* names reused across sections: rename to the game's elements and boosters, add or remove keys as needed */
   const N={
-    el1:nm('Hidden buddy','Buddy ẩn'),el2:nm('House','Ngôi nhà'),el3:nm('Locked Container','Locked Container'),el4:nm('Restricted Container','Restricted Container'),
+    el1:nm('Hidden duck','Duck ẩn'),el2:nm('House','Ngôi nhà'),el3:nm('Locked Container','Locked Container'),el4:nm('Restricted Container','Restricted Container'),
     bo1:nm('Undo','Hoàn tác'),bo2:nm('Shuffle','Xáo trộn'),bo3:nm('Remove','Remove')
   };
   const P={ /* plain names for running text and tables */
-    el1:t('Hidden buddy','Buddy ẩn'),el2:t('House','Ngôi nhà'),el3:t('Locked Container','Locked Container'),el4:t('Restricted Container','Restricted Container'),
+    el1:t('Hidden duck','Duck ẩn'),el2:t('House','Ngôi nhà'),el3:t('Locked Container','Locked Container'),el4:t('Restricted Container','Restricted Container'),
     bo1:t('Undo','Hoàn tác'),bo2:t('Shuffle','Xáo trộn'),bo3:t('Remove','Remove')
   };
   const withEl=t('With elements','Khi gặp yếu tố đặc biệt');
@@ -1024,64 +1029,64 @@ function view(l){
   const noLv=t('Unlock level TBD','Màn mở chưa chốt');
   B['gameplay-overview']=
     ent(t('How it plays','Cách chơi'),ul([
-      t(`Each level has containers above and below a small Center Floor. Every container holds up to 4 buddies, mixed by color.`,
-        `Mỗi màn có các container ở phía trên và phía dưới một khoảng sân nhỏ. Mỗi container chứa tối đa 4 buddy, lẫn màu.`),
-      t(`The player taps a container to pick its front buddies, then taps a floor tile to walk them out, or a container to send them in.`,
-        `Người chơi chạm vào container để chọn các buddy ở đầu, rồi chạm ô sân để cho chúng đi ra, hoặc chạm container khác để đưa vào.`),
-      t(`Buddies on the floor wait there. Tap one to pick its color group again and send it to a container.`,
-        `Buddy trên sân đứng chờ. Chạm vào một buddy để chọn lại cả nhóm cùng màu và đưa vào container.`),
-      t(`A container with 4 buddies of one color is a full squad. The buddies cheer and the container clears.`,
-        `Container có đủ 4 buddy cùng màu là một squad hoàn chỉnh. Các buddy ăn mừng và container biến mất.`)
+      t(`Each level has containers above and below a small Center Floor. Every container holds up to 4 ducks, mixed by color.`,
+        `Mỗi màn có các container ở phía trên và phía dưới một khoảng sân nhỏ. Mỗi container chứa tối đa 4 duck, lẫn màu.`),
+      t(`The player taps a container to pick its front ducks, then taps a floor tile to walk them out, or a container to send them in.`,
+        `Người chơi chạm vào container để chọn các duck ở đầu, rồi chạm ô sân để cho chúng đi ra, hoặc chạm container khác để đưa vào.`),
+      t(`Ducks on the floor wait there. Tap one to pick its color group again and send it to a container.`,
+        `Duck trên sân đứng chờ. Chạm vào một duck để chọn lại cả nhóm cùng màu và đưa vào container.`),
+      t(`A container with 4 ducks of one color is a full squad. The ducks cheer and the container clears.`,
+        `Container có đủ 4 duck cùng màu là một squad hoàn chỉnh. Các duck ăn mừng và container biến mất.`)
     ]))+
     ent(t('Win and lose','Thắng và thua'),params([
-      [t('Win','Thắng'),t(`Every buddy is in a full single-color squad. All containers clear.`,`Mọi buddy đều nằm trong squad 4 con cùng màu. Mọi container đã được dọn.`)],
+      [t('Win','Thắng'),t(`Every duck is in a full single-color squad. All containers clear.`,`Mọi duck đều nằm trong squad 4 con cùng màu. Mọi container đã được dọn.`)],
       [t('Lose','Thua'),t(`No legal move is left: the floor tiles are full, so containers cannot pass groups to each other, and no container accepts a group from the floor (entry rule in 1.2). `,`Không còn nước đi hợp lệ: sân đã kín ô nên các container không chuyền nhóm cho nhau được, và không container nào nhận nhóm từ sân (điều kiện vào ở 1.2). `)+`<i>${inf}</i>`],
       [t('Limits','Giới hạn'),t(`No move counter and no timer in levels 1–13.`,`Màn 1–13 không có giới hạn move và không có đồng hồ.`)]
     ]));
 
   B['main-game-mechanics']=
-    ent(nm('Buddy','Buddy'),ul([
-      t(`A jelly cube character. Each color has its own face (see 3.2).`,`Nhân vật hình khối thạch. Mỗi màu có gương mặt riêng (xem 3.2).`),
-      t(`Only front buddies, the ones next to the container opening, are awake and show a face. Buddies further back sleep as plain blocks.`,
-        `Chỉ buddy ở đầu, sát miệng container, mới thức và hiện mặt. Buddy nằm sâu bên trong ngủ, chỉ là khối màu trơn.`),
-      t(`Buddies of one color next to each other at the front form a group. A group always moves together.`,
-        `Các buddy cùng màu nằm liền nhau ở đầu tạo thành một nhóm. Cả nhóm luôn di chuyển cùng nhau.`),
-      t(`Buddies stay where they are inside a container. They do not slide toward the opening.`,
-        `Buddy đứng yên tại chỗ trong container. Chúng không trượt về phía miệng.`)
+    ent(nm('Duck','Duck'),ul([
+      t(`A duck character. Each color has its own expression (see 3.2).`,`Nhân vật là một chú vịt. Mỗi màu có một biểu cảm riêng (xem 3.2).`),
+      t(`Only front ducks, the ones next to the container opening, are awake and show their expression. Ducks further back sleep with their eyes closed.`,
+        `Chỉ duck ở đầu, sát miệng container, mới thức và hiện biểu cảm. Duck nằm sâu bên trong ngủ, mắt nhắm.`),
+      t(`Ducks of one color next to each other at the front form a group. A group always moves together.`,
+        `Các duck cùng màu nằm liền nhau ở đầu tạo thành một nhóm. Cả nhóm luôn di chuyển cùng nhau.`),
+      t(`Ducks stay where they are inside a container. They do not slide toward the opening.`,
+        `Duck đứng yên tại chỗ trong container. Chúng không trượt về phía miệng.`)
     ]))+
     ent(nm('Container','Container'),ul([
-      t(`A glass tube that holds up to 4 buddies.`,`Ống kính chứa tối đa 4 buddy.`),
+      t(`A glass tube that holds up to 4 ducks.`,`Ống kính chứa tối đa 4 duck.`),
       t(`Containers above the Center Floor open at the bottom. Containers below open at the top. The opening always faces the floor.`,
         `Container phía trên sân mở ở đáy. Container phía dưới mở ở đỉnh. Miệng luôn quay về phía sân.`),
       t(`Tap a container: its front group is selected and lifts slightly.`,`Chạm vào container: nhóm ở đầu được chọn và nhấc nhẹ lên.`),
       t(`With a group selected, tap another container to send the group in. See the movement rules below.`,
         `Khi đang chọn một nhóm, chạm container khác để đưa nhóm vào. Xem luật di chuyển bên dưới.`),
-      t(`4 buddies of one color: party hats, confetti, then the container and squad clear.`,`Đủ 4 buddy cùng màu: đội mũ tiệc, pháo giấy, rồi container và squad biến mất.`)
+      t(`4 ducks of one color: party hats, confetti, then the container and squad clear.`,`Đủ 4 duck cùng màu: đội mũ tiệc, pháo giấy, rồi container và squad biến mất.`)
     ]))+
     ent(nm('Center Floor','Sân'),ul([
       t(`A grid of stone tiles between the top and bottom containers. Its shape changes per level: block, cross, T, L or wide band.`,
         `Lưới ô đá nằm giữa container trên và dưới. Hình dạng đổi theo màn: khối, chữ thập, chữ T, chữ L hoặc dải rộng.`),
-      t(`Each tile holds one buddy. The floor is the only buffer, so its tile count sets the difficulty.`,
-        `Mỗi ô chứa một buddy. Sân là chỗ đệm duy nhất, nên số ô quyết định độ khó.`),
-      t(`Tap a tile with a group selected: the buddies hop out and walk tile by tile to the nearest free tiles.`,
-        `Chạm vào một ô khi đang chọn nhóm: các buddy nhảy ra và đi từng ô tới các ô trống gần nhất.`),
-      t(`Buddies on the floor group up by color. Tap one buddy to select its whole color group, then tap a container.`,
-        `Buddy trên sân tự gom nhóm theo màu. Chạm một buddy để chọn cả nhóm cùng màu, rồi chạm vào container.`)
+      t(`Each tile holds one duck. The floor is the only buffer, so its tile count sets the difficulty.`,
+        `Mỗi ô chứa một duck. Sân là chỗ đệm duy nhất, nên số ô quyết định độ khó.`),
+      t(`Tap a tile with a group selected: the ducks hop out and walk tile by tile to the nearest free tiles.`,
+        `Chạm vào một ô khi đang chọn nhóm: các duck nhảy ra và đi từng ô tới các ô trống gần nhất.`),
+      t(`Ducks on the floor group up by color. Tap one duck to select its whole color group, then tap a container.`,
+        `Duck trên sân tự gom nhóm theo màu. Chạm một duck để chọn cả nhóm cùng màu, rồi chạm vào container.`)
     ]))+
     ent(t('Movement rules','Luật di chuyển'),ol([
-      t(`<b>Entry rule.</b> A group can enter a container only if the container is empty, or its buddy nearest the opening is the same color as the selected group.`,
-        `<b>Điều kiện vào.</b> Nhóm chỉ đi vào một container nếu container đó trống, hoặc buddy gần cửa nhất cùng màu với nhóm được chọn.`),
+      t(`<b>Entry rule.</b> A group can enter a container only if the container is empty, or its duck nearest the opening is the same color as the selected group.`,
+        `<b>Điều kiện vào.</b> Nhóm chỉ đi vào một container nếu container đó trống, hoặc duck gần cửa nhất cùng màu với nhóm được chọn.`),
       t(`<b>Container to container.</b> Moving straight from one container to another works only when the Center Floor has free tiles for the group to walk through. Otherwise the player must clear tiles first.`,
         `<b>Từ container sang container.</b> Chỉ đi thẳng từ container này sang container khác được khi sân còn ô trống để nhóm đi qua. Nếu không, người chơi phải dọn bớt ô trước.`),
-      t(`<b>Pick up on the way.</b> When a group moves from one container to another, it also brings along the buddies of the same color waiting on the Center Floor into the chosen container.`,
-        `<b>Gom thêm trên đường.</b> Khi nhóm di chuyển từ container này sang container khác, nhóm dẫn theo cả các buddy cùng màu đang đứng trên sân vào container được chọn.`),
-      t(`<b>Group on the floor.</b> Buddies that walk onto the Center Floor join the buddies of their color already there and move as one group from then on.`,
-        `<b>Gom nhóm trên sân.</b> Buddy đi ra sân sẽ tự nhập với các buddy cùng màu đang ở đó và từ đó di chuyển theo nhóm.`),
-      t(`<b>Split when full.</b> A group entering a container moves in only until the container is full. Extra buddies split off as a new group and stay on the Center Floor.`,
+      t(`<b>Pick up on the way.</b> When a group moves from one container to another, it also brings along the ducks of the same color waiting on the Center Floor into the chosen container.`,
+        `<b>Gom thêm trên đường.</b> Khi nhóm di chuyển từ container này sang container khác, nhóm dẫn theo cả các duck cùng màu đang đứng trên sân vào container được chọn.`),
+      t(`<b>Group on the floor.</b> Ducks that walk onto the Center Floor join the ducks of their color already there and move as one group from then on.`,
+        `<b>Gom nhóm trên sân.</b> Duck đi ra sân sẽ tự nhập với các duck cùng màu đang ở đó và từ đó di chuyển theo nhóm.`),
+      t(`<b>Split when full.</b> A group entering a container moves in only until the container is full. Extra ducks split off as a new group and stay on the Center Floor.`,
         `<b>Tách nhóm khi đầy.</b> Nhóm đi vào container chỉ đi tới khi container đầy. Nếu dư, nhóm tách ra: một phần vào container tới khi đầy, phần còn lại ở lại sân.`),
-      t(`<b>Split between containers.</b> The same split rule applies when a group moves from one container to another: buddies enter the new container until it is full, and the extra buddies stay in the old container.`,
-        `<b>Tách nhóm giữa hai container.</b> Luật tách nhóm cũng áp dụng khi nhóm đi từ container này sang container khác: buddy vào container mới tới khi đầy, số dư ở lại container cũ.`)
-    ])+`<p class="note">${t('Example: 2 red in container A, 1 red on the Center Floor, container B has 2 free spaces with red at its opening. Tap A, then B: 2 reds leave A, the Center Floor red joins, B takes 2 and fills up, 1 red stays on the Center Floor.','Ví dụ: container A có 2 đỏ, sân có 1 đỏ, container B còn 2 chỗ và buddy gần cửa là đỏ. Chạm A rồi B: 2 đỏ rời A, nhập với 1 đỏ trên sân, B nhận 2 con là đầy, 1 đỏ ở lại sân.')}<br>${t('Example 2: 3 red at the front of container A, container B has 1 free space with red at its opening. Tap A, then B: 1 red moves into B and fills it, the other 2 reds stay in A.','Ví dụ 2: container A có 3 đỏ ở đầu, container B còn 1 chỗ và buddy gần cửa là đỏ. Chạm A rồi B: 1 đỏ vào B là đầy, 2 đỏ còn lại ở lại A.')}</p>`);
+      t(`<b>Split between containers.</b> The same split rule applies when a group moves from one container to another: ducks enter the new container until it is full, and the extra ducks stay in the old container.`,
+        `<b>Tách nhóm giữa hai container.</b> Luật tách nhóm cũng áp dụng khi nhóm đi từ container này sang container khác: duck vào container mới tới khi đầy, số dư ở lại container cũ.`)
+    ])+`<p class="note">${t('Example: 2 red in container A, 1 red on the Center Floor, container B has 2 free spaces with red at its opening. Tap A, then B: 2 reds leave A, the Center Floor red joins, B takes 2 and fills up, 1 red stays on the Center Floor.','Ví dụ: container A có 2 đỏ, sân có 1 đỏ, container B còn 2 chỗ và duck gần cửa là đỏ. Chạm A rồi B: 2 đỏ rời A, nhập với 1 đỏ trên sân, B nhận 2 con là đầy, 1 đỏ ở lại sân.')}<br>${t('Example 2: 3 red at the front of container A, container B has 1 free space with red at its opening. Tap A, then B: 1 red moves into B and fills it, the other 2 reds stay in A.','Ví dụ 2: container A có 3 đỏ ở đầu, container B còn 1 chỗ và duck gần cửa là đỏ. Chạm A rồi B: 1 đỏ vào B là đầy, 2 đỏ còn lại ở lại A.')}</p>`);
 
   /* FIXED: 1.3 is shared logic across projects. Keep it as it is and only change the numbers. */
 
@@ -1234,7 +1239,7 @@ function view(l){
       panel(t('On revive','Khi hồi sinh'),ul([
         t(`Continue from where it stopped. No restart, no life lost.`,`Chơi tiếp từ chỗ dừng. Không chơi lại, không mất tim.`),
         t(`A free ${P.bo3} is used at once.`,`Dùng ngay 1 ${P.bo3} miễn phí.`)+' '+
-          t(`It picks the color with the most buddies on the floor (tie: the most buried buddies), then the container with the most buddies of that color, and runs the normal swap and fill.`,`Game chọn màu có nhiều buddy trên sân nhất (bằng nhau: màu có nhiều buddy nằm sâu nhất), rồi chọn container có nhiều buddy màu đó nhất, và chạy hoán đổi, lấp đầy như bình thường.`),
+          t(`It picks the color with the most ducks on the floor (tie: the most buried ducks), then the container with the most ducks of that color, and runs the normal swap and fill.`,`Game chọn màu có nhiều duck trên sân nhất (bằng nhau: màu có nhiều duck nằm sâu nhất), rồi chọn container có nhiều duck màu đó nhất, và chạy hoán đổi, lấp đầy như bình thường.`),
         t(`It is not taken from the inventory, and works even if ${P.bo3} is not owned or unlocked.`,`Không trừ vào kho, và vẫn dùng được dù chưa có hay chưa mở ${P.bo3}.`),
         t(`Revive count and price reset on a new attempt.`,`Số lần và giá hồi sinh tính lại khi bắt đầu lượt mới.`),
         t(`Ad or purchase fails: back to the popup. Input locked while the booster plays.`,`Quảng cáo hoặc giao dịch lỗi: quay lại popup. Khóa thao tác khi công cụ đang chạy.`)
@@ -1252,13 +1257,13 @@ function view(l){
     hand:t('The player taps a box deep in a queue. It jumps to a slot and clears at once.','Người chơi chạm vào một hộp nằm sâu trong hàng chờ. Hộp nhảy lên ô và được dọn ngay.'),
     shuffle:t('The queues mix, and a box that matches the conveyor comes to the top.','Các hàng chờ được xáo lại, một hộp hợp màu với băng chuyền được đưa lên đầu.'),
     magnet:t('The player taps a box in a slot. It pulls in its matching items, clears and frees the slot.','Người chơi chạm vào một hộp trong ô. Hộp hút hết vật phẩm cùng màu, biến mất và nhường lại ô.'),
-    house:t('The last blue buddy walks in and the blue squad clears. The blue house opens and its buddies come out as a normal container.','Buddy xanh dương cuối cùng đi vào và squad xanh dương biến mất. Nhà xanh dương mở cửa, các buddy bên trong lộ ra như một container thường.'),
-    lockedTube:t('The last green buddy walks in and the green squad clears. The counter on the Locked Container drops to 0, the ice breaks and the container works as normal. The number is an example.','Buddy xanh lá cuối cùng đi vào và squad xanh lá biến mất. Số đếm trên Locked Container về 0, băng vỡ và container hoạt động bình thường. Con số chỉ là ví dụ.'),
-    restrictedTube:t('The player taps the red Restricted Container with the red group: the group shakes and stays. The reds then walk into the other container and complete the red squad.','Người chơi chạm Restricted Container đỏ khi đang chọn nhóm đỏ: nhóm rung lên và đứng yên. Sau đó các buddy đỏ đi vào container còn lại và hoàn thành squad đỏ.'),
-    hiddenBuddy:t('The red buddies walk out. The ? buddy is now in front and shows its color.','Hai buddy đỏ đi ra. Buddy ? giờ đứng đầu và hiện màu.'),
-    undo:t('A buddy walks out. The player taps Undo and the move rewinds.','Một buddy đi ra. Người chơi chạm Hoàn tác và nước đi được tua lại.'),
-    removeSquad:t('The player taps Remove, then the red front buddy. Blue and yellow in its container swap with reds from the other container, the container is full of red and clears.','Người chơi chạm Remove, rồi chạm buddy đỏ đứng đầu. Buddy xanh dương và vàng trong container đó đổi chỗ với buddy đỏ ở container kia, container đầy màu đỏ và biến mất.'),
-    shuffleTubes:t('The player taps Shuffle, then picks the left container. A tornado mixes its buddies and a new front buddy wakes up.','Người chơi chạm Xáo trộn, rồi chọn container bên trái. Lốc xoáy trộn các buddy bên trong và một buddy mới đứng đầu thức dậy.')
+    house:t('The last blue duck walks in and the blue squad clears. The blue house opens and its ducks come out as a normal container.','Duck xanh dương cuối cùng đi vào và squad xanh dương biến mất. Nhà xanh dương mở cửa, các duck bên trong lộ ra như một container thường.'),
+    lockedTube:t('The last green duck walks in and the green squad clears. The counter on the Locked Container drops to 0, the ice breaks and the container works as normal. The number is an example.','Duck xanh lá cuối cùng đi vào và squad xanh lá biến mất. Số đếm trên Locked Container về 0, băng vỡ và container hoạt động bình thường. Con số chỉ là ví dụ.'),
+    restrictedTube:t('The player taps the red Restricted Container with the red group: the group shakes and stays. The reds then walk into the other container and complete the red squad.','Người chơi chạm Restricted Container đỏ khi đang chọn nhóm đỏ: nhóm rung lên và đứng yên. Sau đó các duck đỏ đi vào container còn lại và hoàn thành squad đỏ.'),
+    hiddenBuddy:t('The red ducks walk out. The ? duck is now in front and shows its color.','Hai duck đỏ đi ra. Duck ? giờ đứng đầu và hiện màu.'),
+    undo:t('A duck walks out. The player taps Undo and the move rewinds.','Một duck đi ra. Người chơi chạm Hoàn tác và nước đi được tua lại.'),
+    removeSquad:t('The player taps Remove, then the red front duck. Blue and yellow in its container swap with reds from the other container, the container is full of red and clears.','Người chơi chạm Remove, rồi chạm duck đỏ đứng đầu. Duck xanh dương và vàng trong container đó đổi chỗ với duck đỏ ở container kia, container đầy màu đỏ và biến mất.'),
+    shuffleTubes:t('The player taps Shuffle, then picks the left container. A tornado mixes its ducks and a new front duck wakes up.','Người chơi chạm Xáo trộn, rồi chọn container bên trái. Lốc xoáy trộn các duck bên trong và một duck mới đứng đầu thức dậy.')
   };
   /* demo(key) shows DEMOS[key] with its DCAP caption; pass a caption as the second argument to override it */
   const demo=(k,c)=>{const cp=c||DCAP[k]||'';return DEMOS[k]?`<figure class="demo" data-demo="${k}"><div class="demo-box"><svg viewBox="0 0 200 196" role="img" aria-label="${esc(cp.replace(/<[^>]+>/g,''))}"><g class="scene">${DEMOS[k].svg()}</g></svg>`+
@@ -1274,37 +1279,37 @@ function view(l){
   B['elements-mechanics']=
     ent(N.el1,ul([
       t(`A grey stone block with “?” marks. Its color is hidden.`,`Khối đá xám có dấu “?”. Màu của nó bị ẩn.`),
-      t(`It sits inside a container, behind or between normal buddies. It cannot be selected while hidden.`,`Nằm trong container, phía sau hoặc giữa các buddy thường. Không chọn được khi còn ẩn.`),
-      t(`It reveals when it becomes the front buddy: the buddies in front of it leave.`,`Hiện màu khi nó thành buddy đứng đầu: các buddy phía trước đã đi ra.`),
-      t(`Once revealed it is a normal buddy of its color, awake with its face.`,`Khi đã hiện, nó là buddy thường đúng màu đó, thức và có mặt.`),
-      t(`From level 13, hidden buddies also sit in the middle of stacks, between colors.`,`Từ màn 13, buddy ẩn còn nằm giữa chồng, xen giữa các màu.`),
+      t(`It sits inside a container, behind or between normal ducks. It cannot be selected while hidden.`,`Nằm trong container, phía sau hoặc giữa các duck thường. Không chọn được khi còn ẩn.`),
+      t(`It reveals when it becomes the front duck: the ducks in front of it leave.`,`Hiện màu khi nó thành duck đứng đầu: các duck phía trước đã đi ra.`),
+      t(`Once revealed it is a normal duck of its color, awake with its face.`,`Khi đã hiện, nó là duck thường đúng màu đó, thức và có mặt.`),
+      t(`From level 13, hidden ducks also sit in the middle of stacks, between colors.`,`Từ màn 13, duck ẩn còn nằm giữa chồng, xen giữa các màu.`),
       `<b>${t('Fail-safe','Chống kẹt')}:</b> ${t('Not needed. Nothing counts down, so it cannot lock the board on its own.','Không cần. Không có gì đếm ngược nên nó không tự khóa bàn chơi.')} <a href="#lock-fail-safe">${t('See “Fail-safe”.','Xem mục “Cơ chế chống kẹt”.')}</a>`
     ]),unlock(10),demo('hiddenBuddy'))+
     ent(N.el2,ul([
-      t(`A colored house that sits in a container’s place, with its door on the side that faces the Center Floor. Buddies are locked inside.`,`Ngôi nhà có màu nằm ở vị trí của một container, cửa nằm ở phía quay ra sân. Bên trong nhốt các buddy.`),
-      t(`While closed, it cannot be selected and no buddy can enter it. The buddies inside cannot be seen. `,`Khi còn đóng, không chọn được và không buddy nào đi vào được. Không thấy các buddy bên trong. `)+`<i>${inf}</i>`,
-      t(`To open it, complete a squad of the house’s color: 4 buddies of that color in any container.`,`Để mở, hoàn thành một squad cùng màu với ngôi nhà: đủ 4 buddy màu đó trong bất kỳ container nào.`),
-      t(`When the matching squad clears, the door opens and the house turns into a normal container with its buddies inside. The one nearest the opening wakes up and can be selected.`,`Khi squad cùng màu biến mất, cửa mở và ngôi nhà thành container thường với các buddy bên trong. Buddy gần cửa nhất thức dậy và chọn được.`),
+      t(`A colored house that sits in a container’s place, with its door on the side that faces the Center Floor. Ducks are locked inside.`,`Ngôi nhà có màu nằm ở vị trí của một container, cửa nằm ở phía quay ra sân. Bên trong nhốt các duck.`),
+      t(`While closed, it cannot be selected and no duck can enter it. The ducks inside cannot be seen. `,`Khi còn đóng, không chọn được và không duck nào đi vào được. Không thấy các duck bên trong. `)+`<i>${inf}</i>`,
+      t(`To open it, complete a squad of the house’s color: 4 ducks of that color in any container.`,`Để mở, hoàn thành một squad cùng màu với ngôi nhà: đủ 4 duck màu đó trong bất kỳ container nào.`),
+      t(`When the matching squad clears, the door opens and the house turns into a normal container with its ducks inside. The one nearest the opening wakes up and can be selected.`,`Khi squad cùng màu biến mất, cửa mở và ngôi nhà thành container thường với các duck bên trong. Duck gần cửa nhất thức dậy và chọn được.`),
       t(`A level can have several houses of different colors. Seen in the popup: yellow, blue and pink.`,`Một màn có thể có nhiều nhà khác màu. Trong popup có nhà vàng, xanh dương và hồng.`),
-      t(`Buddies of the house’s own color are never locked inside it, so the house can always be opened. `,`Buddy cùng màu với ngôi nhà không bao giờ bị nhốt trong chính nó, nên nhà luôn mở được. `)+`<i>${inf}</i>`,
-      `<b>${t('Fail-safe','Chống kẹt')}:</b> ${t('the 4 buddies needed to open a house must never all be locked in other closed houses.','4 buddy cần để mở một nhà không bao giờ được bị nhốt hết trong các nhà khác đang đóng.')} <a href="#lock-fail-safe">${t('See “Fail-safe”.','Xem mục “Cơ chế chống kẹt”.')}</a>`
+      t(`Ducks of the house’s own color are never locked inside it, so the house can always be opened. `,`Duck cùng màu với ngôi nhà không bao giờ bị nhốt trong chính nó, nên nhà luôn mở được. `)+`<i>${inf}</i>`,
+      `<b>${t('Fail-safe','Chống kẹt')}:</b> ${t('the 4 ducks needed to open a house must never all be locked in other closed houses.','4 duck cần để mở một nhà không bao giờ được bị nhốt hết trong các nhà khác đang đóng.')} <a href="#lock-fail-safe">${t('See “Fail-safe”.','Xem mục “Cơ chế chống kẹt”.')}</a>`
     ]),unlock(20),demo('house'))+
     ent(N.el3,ul([
       t(`A whole container is frozen under ice. A counter sits on the ice.`,`Cả một container bị đóng băng. Trên lớp băng có số đếm.`),
-      t(`While frozen, it cannot be selected and no buddy can enter it. The buddies inside can be seen but stay asleep.`,`Khi còn đóng băng, không chọn được và không buddy nào đi vào được. Vẫn thấy các buddy bên trong nhưng chúng vẫn ngủ.`),
+      t(`While frozen, it cannot be selected and no duck can enter it. The ducks inside can be seen but stay asleep.`,`Khi còn đóng băng, không chọn được và không duck nào đi vào được. Vẫn thấy các duck bên trong nhưng chúng vẫn ngủ.`),
       t(`Each time a squad clears anywhere on the board, the counter drops by 1. `,`Mỗi lần một squad biến mất ở bất kỳ đâu trên bàn chơi, số đếm giảm 1. `)+`<i>${prop}</i>`,
-      t(`At 0 the ice breaks and it becomes a normal container. The buddy nearest the opening wakes up and can be selected.`,`Về 0 thì băng vỡ và nó thành container thường. Buddy gần cửa nhất thức dậy và chọn được.`),
+      t(`At 0 the ice breaks and it becomes a normal container. The duck nearest the opening wakes up and can be selected.`,`Về 0 thì băng vỡ và nó thành container thường. Duck gần cửa nhất thức dậy và chọn được.`),
       t(`Start value of the counter: TBD, set per level.`,`Giá trị ban đầu của số đếm: Chưa chốt, đặt theo từng màn.`),
-      t(`It can hold buddies of any color, including the last buddies a squad needs.`,`Bên trong có thể có buddy màu bất kỳ, kể cả buddy cuối cùng mà một squad đang cần.`),
-      fsLine('the counter must never be higher than the number of squads that can clear without the buddies inside the frozen containers.','số đếm không bao giờ được lớn hơn số squad có thể hoàn thành mà không cần tới các buddy nằm trong container đang đóng băng.')
+      t(`It can hold ducks of any color, including the last ducks a squad needs.`,`Bên trong có thể có duck màu bất kỳ, kể cả duck cuối cùng mà một squad đang cần.`),
+      fsLine('the counter must never be higher than the number of squads that can clear without the ducks inside the frozen containers.','số đếm không bao giờ được lớn hơn số squad có thể hoàn thành mà không cần tới các duck nằm trong container đang đóng băng.')
     ]),noLv,demo('lockedTube'))+
     ent(N.el4,ul([
       t(`A container with a no-entry sign of one color at its opening. Each Restricted Container blocks one color only.`,`Container có biển cấm một màu ở cửa. Mỗi Restricted Container chỉ chặn đúng một màu.`),
-      t(`Buddies of the blocked color can never enter it. Tapping it with a group of that color selected does nothing: the group shakes and the sign flashes.`,`Buddy của màu bị chặn không bao giờ đi vào được. Chạm vào nó khi đang chọn nhóm màu đó thì không có gì xảy ra: nhóm rung lên và biển cấm nhấp nháy.`),
+      t(`Ducks of the blocked color can never enter it. Tapping it with a group of that color selected does nothing: the group shakes and the sign flashes.`,`Duck của màu bị chặn không bao giờ đi vào được. Chạm vào nó khi đang chọn nhóm màu đó thì không có gì xảy ra: nhóm rung lên và biển cấm nhấp nháy.`),
       t(`All other colors follow the normal entry rule.`,`Các màu khác vào theo luật vào cửa bình thường.`),
       t(`It can still be selected: its front group walks out as usual.`,`Vẫn chọn được: nhóm đứng đầu đi ra như bình thường.`),
       t(`The block lasts the whole level. `,`Lệnh chặn giữ nguyên suốt màn. `)+`<i>${prop}</i>`,
-      t(`Level design never places buddies of the blocked color inside it at the start. `,`Khi thiết kế màn, không đặt buddy của màu bị chặn bên trong nó lúc bắt đầu. `)+`<i>${prop}</i>`,
+      t(`Level design never places ducks of the blocked color inside it at the start. `,`Khi thiết kế màn, không đặt duck của màu bị chặn bên trong nó lúc bắt đầu. `)+`<i>${prop}</i>`,
       fsLine('every color must always have at least one container it is allowed to enter, so its squad can still be completed.','mỗi màu luôn phải có ít nhất một container được phép đi vào, để squad màu đó vẫn hoàn thành được.')
     ]),noLv,demo('restrictedTube'))+
     ent(nm('Fail-safe','Cơ chế chống kẹt'),ul([
@@ -1312,15 +1317,15 @@ function view(l){
         `Không có yếu tố nào đếm ngược theo thao tác. Màn bị kẹt khi sân kín và không nhóm nào vào được container nào, hoặc khi các ngôi nhà chặn lẫn nhau.`),
       t(`The game treats these cases as a stuck:`,`Trò chơi coi các trường hợp sau là bị kẹt:`)+ol([
         t('All floor tiles are taken and no container accepts a front group.','Sân kín ô và không container nào nhận nhóm đứng đầu.'),
-        t('Only hidden buddies are left at the front and no move can reveal them.','Chỉ còn buddy ẩn ở đầu và không nước nào làm chúng hiện ra.'),
-        t(`A closed ${P.el2} needs a color whose buddies are locked in another closed ${P.el2}, so no house can open.`,`Một ${P.el2} đang đóng cần một màu mà buddy màu đó lại bị nhốt trong ${P.el2} khác cũng đang đóng, nên không nhà nào mở được.`)
+        t('Only hidden ducks are left at the front and no move can reveal them.','Chỉ còn duck ẩn ở đầu và không nước nào làm chúng hiện ra.'),
+        t(`A closed ${P.el2} needs a color whose ducks are locked in another closed ${P.el2}, so no house can open.`,`Một ${P.el2} đang đóng cần một màu mà duck màu đó lại bị nhốt trong ${P.el2} khác cũng đang đóng, nên không nhà nào mở được.`)
       ]),
       t(`On a stuck, the revive offer shows (1.3). Level design must make sure every level is solvable without boosters. `,`Khi bị kẹt, hiện lựa chọn hồi sinh (1.3). Thiết kế màn phải đảm bảo mọi màn giải được mà không cần công cụ. `)+`<i>${inf}</i>`
     ])).replace('<div class="ent">','<div class="ent" id="lock-fail-safe">');
 
   B['booster-mechanics']=
     ent(N.bo1,ul([
-      t(`Rewinds the player’s last move: the buddies walk back to where they were.`,`Tua lại nước đi gần nhất: các buddy đi ngược về chỗ cũ.`),
+      t(`Rewinds the player’s last move: the ducks walk back to where they were.`,`Tua lại nước đi gần nhất: các duck đi ngược về chỗ cũ.`),
       t(`One tap undoes one move. It can be used again for the move before.`,`Mỗi lần chạm hoàn tác một nước. Có thể dùng tiếp cho nước trước đó.`),
       t(`Disabled when there is no move to undo, for example at the level start. `,`Bị mờ khi chưa có nước nào để hoàn tác, ví dụ lúc bắt đầu màn. `)+`<i>${inf}</i>`,
       t(`A full-screen “◀◀ REW” video-tape effect plays while the move rewinds.`,`Hiệu ứng băng video “◀◀ REW” phủ toàn màn hình trong lúc tua lại.`),
@@ -1328,29 +1333,29 @@ function view(l){
     ]),unlockB(5),demo('undo'))+
     ent(N.bo2,ul([
       t(`Tornado icon. Unlocks at level 11 with 3 free.`,`Biểu tượng lốc xoáy. Mở ở màn 11, tặng 3 lượt.`),
-      t(`Tap Shuffle, then pick a container. The buddies inside that container are mixed into a new order. In-game hint: “Tap, then pick a container to shuffle”.`,`Chạm Xáo trộn, rồi chọn một container. Các buddy trong container đó được trộn sang thứ tự mới. Gợi ý trong game: “Tap, then pick a container to shuffle”.`),
-      t(`The new front buddy wakes up; the others sleep.`,`Buddy mới đứng đầu thức dậy, các buddy khác ngủ.`),
-      t(`Buddies on the floor and in other containers stay where they are.`,`Buddy trên sân và trong các container khác giữ nguyên chỗ.`),
+      t(`Tap Shuffle, then pick a container. The ducks inside that container are mixed into a new order. In-game hint: “Tap, then pick a container to shuffle”.`,`Chạm Xáo trộn, rồi chọn một container. Các duck trong container đó được trộn sang thứ tự mới. Gợi ý trong game: “Tap, then pick a container to shuffle”.`),
+      t(`The new front duck wakes up; the others sleep.`,`Duck mới đứng đầu thức dậy, các duck khác ngủ.`),
+      t(`Ducks on the floor and in other containers stay where they are.`,`Duck trên sân và trong các container khác giữ nguyên chỗ.`),
       t(`How the new order is picked: TBD.`,`Cách chọn thứ tự mới: Chưa chốt.`),
-      withEl+':'+ul([t(`${P.el1}: TBD.`,`${P.el1}: Chưa chốt.`),t(`${P.el3}: a frozen container cannot be picked. `,`${P.el3}: không chọn được container đang đóng băng. `)+`<i>${prop}</i>`,t(`${P.el4}: can be picked; its buddies are mixed as usual. `,`${P.el4}: chọn được; buddy bên trong được trộn như bình thường. `)+`<i>${prop}</i>`])
+      withEl+':'+ul([t(`${P.el1}: TBD.`,`${P.el1}: Chưa chốt.`),t(`${P.el3}: a frozen container cannot be picked. `,`${P.el3}: không chọn được container đang đóng băng. `)+`<i>${prop}</i>`,t(`${P.el4}: can be picked; its ducks are mixed as usual. `,`${P.el4}: chọn được; duck bên trong được trộn như bình thường. `)+`<i>${prop}</i>`])
     ]),unlockB(11),demo('shuffleTubes'))+
     ent(N.bo3,ul([
       t(`The strongest booster: it fills one container with a whole squad of one color and clears it at once.`,`Công cụ mạnh nhất: lấp đầy một container bằng cả squad một màu và xóa ngay.`),
-      t(`Tap Remove, then tap any visible buddy: a front buddy in a container or a buddy on the floor. Its color is the chosen color.`,`Chạm Remove, rồi chạm một buddy đang thấy được: buddy đứng đầu trong container hoặc buddy trên sân. Màu của nó là màu được chọn.`),
+      t(`Tap Remove, then tap any visible duck: a front duck in a container or a duck on the floor. Its color is the chosen color.`,`Chạm Remove, rồi chạm một duck đang thấy được: duck đứng đầu trong container hoặc duck trên sân. Màu của nó là màu được chọn.`),
       t(`The game picks the target container:`,`Game chọn container đích:`)+ol([
-        t(`If the tapped buddy stands in a container, that container.`,`Nếu buddy được chạm đang đứng trong container: chính container đó.`),
-        t(`If the tapped buddy is on the floor, a container that already holds the chosen color. Several such containers: the one with the most buddies of that color. `,`Nếu buddy được chạm đang ở trên sân: một container đã có sẵn màu được chọn. Có nhiều container như vậy: chọn container có nhiều buddy màu đó nhất. `)+`<i>${inf}</i>`,
+        t(`If the tapped duck stands in a container, that container.`,`Nếu duck được chạm đang đứng trong container: chính container đó.`),
+        t(`If the tapped duck is on the floor, a container that already holds the chosen color. Several such containers: the one with the most ducks of that color. `,`Nếu duck được chạm đang ở trên sân: một container đã có sẵn màu được chọn. Có nhiều container như vậy: chọn container có nhiều duck màu đó nhất. `)+`<i>${inf}</i>`,
         t(`No container holds the chosen color: TBD.`,`Không container nào có màu được chọn: Chưa chốt.`)
       ]),
-      t(`Swap: every buddy of another color in the target container swaps places with a buddy of the chosen color from elsewhere (another container or the floor).`,`Hoán đổi: mọi buddy khác màu trong container đích đổi chỗ với một buddy màu được chọn ở nơi khác (container khác hoặc trên sân).`),
-      t(`Fill: if the container still has empty spaces, more buddies of the chosen color are pulled in until it holds 4.`,`Lấp đầy: nếu container còn chỗ trống, game lấy thêm buddy màu được chọn vào cho tới khi đủ 4.`),
+      t(`Swap: every duck of another color in the target container swaps places with a duck of the chosen color from elsewhere (another container or the floor).`,`Hoán đổi: mọi duck khác màu trong container đích đổi chỗ với một duck màu được chọn ở nơi khác (container khác hoặc trên sân).`),
+      t(`Fill: if the container still has empty spaces, more ducks of the chosen color are pulled in until it holds 4.`,`Lấp đầy: nếu container còn chỗ trống, game lấy thêm duck màu được chọn vào cho tới khi đủ 4.`),
       t(`Clear: the container is now full of the chosen color. The squad cheers and clears from the game.`,`Xóa: container giờ đầy màu được chọn. Squad ăn mừng và biến mất khỏi game.`),
-      t(`Buddies swapped out take the places the chosen-color buddies left. Any of them now nearest an opening wakes up as usual.`,`Buddy bị đổi ra đứng vào chỗ mà buddy màu được chọn vừa rời đi. Con nào giờ gần cửa nhất sẽ thức dậy như luật thường.`),
-      t(`Cannot be used while a group is selected or a move is playing; tapping it again before picking a buddy cancels it.`,`Không dùng được khi đang chọn nhóm hoặc khi nước đi đang chạy; chạm lại nút trước khi chọn buddy để hủy.`),
+      t(`Ducks swapped out take the places the chosen-color ducks left. Any of them now nearest an opening wakes up as usual.`,`Duck bị đổi ra đứng vào chỗ mà duck màu được chọn vừa rời đi. Con nào giờ gần cửa nhất sẽ thức dậy như luật thường.`),
+      t(`Cannot be used while a group is selected or a move is playing; tapping it again before picking a duck cancels it.`,`Không dùng được khi đang chọn nhóm hoặc khi nước đi đang chạy; chạm lại nút trước khi chọn duck để hủy.`),
       withEl+':'+ul([
-        t(`${P.el1}: cannot be tapped while hidden. A hidden buddy of the chosen color can be swapped in; it reveals and clears with the squad. A hidden buddy of another color in the target container is swapped out and stays hidden. `,`${P.el1}: không chạm được khi còn ẩn. Buddy ẩn đúng màu được chọn vẫn được đổi vào, hiện màu và biến mất cùng squad. Buddy ẩn khác màu trong container đích bị đổi ra và vẫn ẩn. `)+`<i>${inf}</i>`,
-        t(`${P.el2}: a closed house cannot be the target. Buddies inside a closed house are not swapped. `,`${P.el2}: nhà đang đóng không làm container đích được. Buddy bên trong nhà đang đóng không bị đổi. `)+`<i>${inf}</i>`,
-        t(`${P.el3}: a frozen container cannot be the target. Buddies inside it are not swapped. `,`${P.el3}: container đang đóng băng không làm container đích được. Buddy bên trong không bị đổi. `)+`<i>${prop}</i>`,
+        t(`${P.el1}: cannot be tapped while hidden. A hidden duck of the chosen color can be swapped in; it reveals and clears with the squad. A hidden duck of another color in the target container is swapped out and stays hidden. `,`${P.el1}: không chạm được khi còn ẩn. Duck ẩn đúng màu được chọn vẫn được đổi vào, hiện màu và biến mất cùng squad. Duck ẩn khác màu trong container đích bị đổi ra và vẫn ẩn. `)+`<i>${inf}</i>`,
+        t(`${P.el2}: a closed house cannot be the target. Ducks inside a closed house are not swapped. `,`${P.el2}: nhà đang đóng không làm container đích được. Duck bên trong nhà đang đóng không bị đổi. `)+`<i>${inf}</i>`,
+        t(`${P.el3}: a frozen container cannot be the target. Ducks inside it are not swapped. `,`${P.el3}: container đang đóng băng không làm container đích được. Duck bên trong không bị đổi. `)+`<i>${prop}</i>`,
         t(`${P.el4}: it is never the target for its blocked color. `,`${P.el4}: không bao giờ làm container đích cho màu bị chặn. `)+`<i>${prop}</i>`
       ]),
       t(`Booster strength order: ${P.bo1} weak, ${P.bo2} medium, ${P.bo3} strong (remote config ids weak / medium / strong).`,`Thứ tự sức mạnh: ${P.bo1} yếu, ${P.bo2} vừa, ${P.bo3} mạnh (id trong cấu hình từ xa: weak / medium / strong).`)
@@ -1387,20 +1392,20 @@ function view(l){
       [t('Load the level','Tải màn chơi'),t('The game loads into level 1.','Trò chơi vào màn 1.'),dash,dash,dash],
       [t('Terms &amp; Conditions / Privacy Policy','Điều khoản / Chính sách quyền riêng tư'),
        t('The player taps to agree to the Terms &amp; Conditions / Privacy Policy.','Người chơi chạm đồng ý với Điều khoản / Chính sách quyền riêng tư.'),dash,dash,dash],
-      [t('Level 1 · Select','Màn 1 · Chọn'),t('Tap the left container. Its 3 purple buddies are selected.','Chạm container bên trái. 3 buddy tím được chọn.'),
-       t('Left container, hand pointer','Container trái, bàn tay chỉ'),popup('Tap container to<br>select buddies.','Chạm container để<br>chọn các buddy.'),dash],
-      [t('Level 1 · Group','Màn 1 · Gom nhóm'),t('Tap the right container. The purple group joins the 4th purple buddy and the squad clears.','Chạm container bên phải. Nhóm tím nhập với buddy tím thứ 4 và squad biến mất.'),
+      [t('Level 1 · Select','Màn 1 · Chọn'),t('Tap the left container. Its 3 purple ducks are selected.','Chạm container bên trái. 3 duck tím được chọn.'),
+       t('Left container, hand pointer','Container trái, bàn tay chỉ'),popup('Tap container to<br>select ducks.','Chạm container để<br>chọn các duck.'),dash],
+      [t('Level 1 · Group','Màn 1 · Gom nhóm'),t('Tap the right container. The purple group joins the 4th purple duck and the squad clears.','Chạm container bên phải. Nhóm tím nhập với duck tím thứ 4 và squad biến mất.'),
        t('Right container','Container phải'),dash,dash],
-      [t('Level 2 · Front buddies','Màn 2 · Buddy đứng đầu'),t('Tap the container with 2 green buddies in front of 2 blue.','Chạm container có 2 buddy xanh lá đứng trước 2 buddy xanh dương.'),
-       t('That container','Container đó'),popup('Tap to select<br>front buddies','Chạm để chọn<br>buddy đứng đầu'),dash],
-      [t('Level 2 · Move out','Màn 2 · Đưa ra sân'),t('Tap a floor tile. The green buddies walk out.','Chạm một ô sân. Hai buddy xanh lá đi ra.'),
+      [t('Level 2 · Front ducks','Màn 2 · Duck đứng đầu'),t('Tap the container with 2 green ducks in front of 2 blue.','Chạm container có 2 duck xanh lá đứng trước 2 duck xanh dương.'),
+       t('That container','Container đó'),popup('Tap to select<br>front ducks','Chạm để chọn<br>duck đứng đầu'),dash],
+      [t('Level 2 · Move out','Màn 2 · Đưa ra sân'),t('Tap a floor tile. The green ducks walk out.','Chạm một ô sân. Hai duck xanh lá đi ra.'),
        t('Floor tile','Ô sân'),popup('Tap tile to<br>move them out.','Chạm ô để<br>đưa chúng ra.'),dash],
-      [t('Level 2 · Pick from floor','Màn 2 · Chọn trên sân'),t('Tap a green buddy on the floor.','Chạm một buddy xanh lá trên sân.'),
-       t('Green buddies on the floor','Buddy xanh lá trên sân'),popup('Tap the buddy<br>to select them.','Chạm buddy<br>để chọn chúng.'),dash],
-      [t('Level 2 · Group green','Màn 2 · Gom xanh lá'),t('Tap the container with the other 2 green buddies. The green squad clears.','Chạm container có 2 buddy xanh lá còn lại. Squad xanh lá biến mất.'),
+      [t('Level 2 · Pick from floor','Màn 2 · Chọn trên sân'),t('Tap a green duck on the floor.','Chạm một duck xanh lá trên sân.'),
+       t('Green ducks on the floor','Duck xanh lá trên sân'),popup('Tap the duck<br>to select them.','Chạm duck<br>để chọn chúng.'),dash],
+      [t('Level 2 · Group green','Màn 2 · Gom xanh lá'),t('Tap the container with the other 2 green ducks. The green squad clears.','Chạm container có 2 duck xanh lá còn lại. Squad xanh lá biến mất.'),
        t('Green container','Container xanh lá'),popup('Tap matching container<br>to group them.','Chạm container cùng màu<br>để gom nhóm.'),dash],
       [t('Level 2 · Group blue','Màn 2 · Gom xanh dương'),t('Tap a blue container, then the other blue container.','Chạm một container xanh dương, rồi container xanh dương còn lại.'),
-       t('Each blue container in turn','Lần lượt từng container xanh dương'),popup('Tap container to select buddies.<br>Tap other one to group them!','Chạm container để chọn buddy.<br>Chạm cái còn lại để gom nhóm!'),dash],
+       t('Each blue container in turn','Lần lượt từng container xanh dương'),popup('Tap container to select ducks.<br>Tap other one to group them!','Chạm container để chọn duck.<br>Chạm cái còn lại để gom nhóm!'),dash],
       [t('Level complete','Hoàn thành màn'),t('Level 2 is cleared. The FTUE ends; level 3 has no hints.','Qua màn 2. FTUE kết thúc; màn 3 không còn gợi ý.'),dash,dash,t('Yes','Có')]
     ],'wide steps-tbl');
 
@@ -1408,10 +1413,10 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,popup('Move the buddies in front<br>to reveal its color.','Đưa các buddy phía trước ra<br>để hiện màu của nó.'),lvl(10)],
+      [N.el1,popup('Move the ducks in front<br>to reveal its color.','Đưa các duck phía trước ra<br>để hiện màu của nó.'),lvl(10)],
       [N.el2,popup('Complete the matching color<br>to open the house.','Hoàn thành màu tương ứng<br>để mở nhà.')+' '+t('(“House Unlocked!” popup showing a yellow, a blue and a pink house)','(popup “House Unlocked!” có nhà vàng, xanh dương và hồng)'),lvl(20)],
       [N.el3,popup('Complete squads<br>to break the ice.','Hoàn thành squad<br>để phá băng.'),tbd],
-      [N.el4,popup('Buddies of this color<br>cannot enter here.','Buddy màu này<br>không thể vào đây.'),tbd]
+      [N.el4,popup('Ducks of this color<br>cannot enter here.','Duck màu này<br>không thể vào đây.'),tbd]
     ]);
 
   /* PER GAME: one row per booster */
@@ -1440,23 +1445,28 @@ function view(l){
 
   /* ===== 3. Object set & animation ===== */
   /* PER GAME */
-  B['game-concept']=`<p>${t('Cute jelly cubes called buddies live in a sunny town plaza: stone tiles, a fountain, benches, trees and lamp posts frame the board. Each color is a character with its own face. The loading art shows three buddies around a bubbling potion cauldron in a castle hall. Bright, glossy, casual 3D look.','Các khối thạch dễ thương gọi là buddy sống trong một quảng trường thị trấn đầy nắng: nền đá lát, đài phun nước, ghế dài, cây xanh và cột đèn bao quanh bàn chơi. Mỗi màu là một nhân vật với gương mặt riêng. Ảnh màn hình tải cho thấy ba buddy quanh nồi thuốc sủi bọt trong sảnh lâu đài. Phong cách 3D casual, sáng và bóng.')}</p>`;
+  B['game-concept']=`<p>${t('Cute ducks live in a sunny town plaza: stone tiles, a fountain, benches, trees and lamp posts frame the board. Each color is a duck with its own expression. The loading art shows three ducks around a bubbling potion cauldron in a castle hall. Bright, glossy, casual 3D look. The gameplay and ticket videos still show the earlier jelly cube look.','Những chú vịt dễ thương sống trong một quảng trường thị trấn đầy nắng: nền đá lát, đài phun nước, ghế dài, cây xanh và cột đèn bao quanh bàn chơi. Mỗi màu là một chú vịt với biểu cảm riêng. Ảnh màn hình tải cho thấy ba duck quanh nồi thuốc sủi bọt trong sảnh lâu đài. Phong cách 3D casual, sáng và bóng. Video gameplay và video trong ticket vẫn là hình khối thạch cũ.')}</p>`;
 
   const colors=[t('Red','Đỏ'),t('Blue','Xanh dương'),t('Green','Xanh lá'),t('Yellow','Vàng'),t('Pink','Hồng'),t('Orange','Cam'),t('Purple','Tím'),t('Cyan','Xanh ngọc')];
+  const moods=[t('angry','giận dữ'),t('gentle','hiền hòa'),t('sleepy','buồn ngủ'),t('worried','lo lắng'),t('shy','e thẹn'),t('excited','hào hứng'),t('mischievous','tinh nghịch'),t('cool','ngầu')];
   const anim=n=>t('Animation '+n,'Chuyển động '+n);
   B['core-game-object-concept']=
     ent(t('Color list','Bảng màu'),
-      `<p>${t('All 8 colors are buddy colors. Each color has its own face: red angry, blue round glasses, green flower, yellow worried, pink bow, orange flame tuft, purple cat ears, cyan smirk. Cyan first appears at level 13.','Cả 8 màu đều là màu buddy. Mỗi màu có gương mặt riêng: đỏ cau có, xanh dương đeo kính tròn, xanh lá cài hoa, vàng lo lắng, hồng thắt nơ, cam có chỏm lửa, tím tai mèo, xanh ngọc cười nhếch. Màu xanh ngọc xuất hiện từ màn 13.')}</p>
-       <ol class="colors">${colors.map((c,i)=>`<li>${cap(i+1,i+1)}<span><span class="sr">${i+1}: </span>${c}</span></li>`).join('')}</ol>`)+
-    ent(nm('Buddy','Buddy'),params([
-      [t('Base rig','Rig cơ bản'),tl([['One jelly cube rig shared by all 8 colors, with squash and stretch.','Một rig khối thạch dùng chung cho cả 8 màu, có co giãn (squash and stretch).'],['The face layer swaps per color.','Lớp mặt đổi theo màu.'],['Face accessories (bow, flower, flame tuft, cat ears, glasses) follow the squash.','Phụ kiện trên mặt (nơ, hoa, chỏm lửa, tai mèo, kính) co giãn theo thân.'],['Build and approve it first: every other buddy animation reuses it.','Làm và duyệt rig trước: mọi chuyển động buddy khác đều dùng lại rig này.']])],
-      [t('Awake / asleep','Thức / ngủ'),tl([['Front buddies (next to the opening, or on the Center Floor) are awake: subtle breathing and jiggle, an occasional blink, offset per buddy so a row does not move in sync.','Buddy đứng đầu (sát cửa, hoặc trên sân) thì thức: thở và rung nhẹ, thỉnh thoảng chớp mắt, lệch nhịp giữa các buddy để một hàng không chuyển động giống hệt nhau.'],['Buddies further back sleep as plain blocks with no face, with optional very slow breathing.','Buddy nằm sâu hơn ngủ dưới dạng khối trơn không mặt, có thể thở rất chậm.'],['Faces must read in both orientations.','Mặt phải dễ nhìn ở cả hai chiều.'],['Keep the idle cheap: many buddies are on screen.','Idle phải nhẹ vì trên màn hình có nhiều buddy.']])],
-      [anim(1),t('Level start: buddies drop into their containers one by one.','Bắt đầu màn: buddy rơi vào container lần lượt từng con.')],
-      [anim(2),tl([['Selected: the selected group (1 to 4 buddies, in a container or on the floor) shows a stroke outline highlight.','Được chọn: nhóm được chọn (1 đến 4 buddy, trong container hoặc trên sân) hiện viền sáng (stroke outline).'],['It stays highlighted until the move is over.','Viền giữ tới khi nước đi chạy xong.'],['Deselect: the group settles back down.','Bỏ chọn: nhóm trở lại như cũ.']])],
-      [anim(3),tl([['Move: buddies hop out of the opening one after another and walk tile by tile, in a line, to the nearest free tiles.','Di chuyển: buddy lần lượt nhảy khỏi cửa và đi từng ô, nối đuôi nhau, tới các ô trống gần nhất.'],['Each one settles on its tile with a small squash and stays awake.','Tới nơi, mỗi buddy co nhẹ trên ô của nó và vẫn thức.'],['Floor shapes change per level, so a walk cycle and a turn are needed, not only a straight path.','Hình sân đổi theo màn nên cần chu kỳ đi bộ và động tác rẽ, không chỉ đi thẳng.']])],
-      [anim(4),tl([['Wake up: the plain block gives a small stretch or shake, then its face appears (eyes open, accessory pops in) and it goes into the awake idle.','Thức dậy: khối trơn vươn hoặc lắc nhẹ, rồi hiện mặt (mở mắt, phụ kiện bật ra) và chuyển sang idle thức.'],['Also used when a house opens and after Remove swaps.','Cũng dùng khi nhà mở và sau khi Remove đổi chỗ.'],['The reverse (falling asleep when a buddy enters in front) can be a simple face fade-out.','Chiều ngược lại (ngủ khi có buddy vào đứng trước) chỉ cần mặt mờ dần.']])]]),'',vid('anim-core.mp4',t('Core game ticket video: levels 2 to 4, select, move and squad complete.','Video ticket Core game: màn 2 đến 4, chọn, di chuyển và đủ squad.')))+
+      `<p>${t('There are 8 ducks in 8 colors. Each color has its own expression, so players can tell the colors apart by face too. Cyan first appears at level 13.','Có 8 chú vịt với 8 màu. Mỗi màu gắn với một biểu cảm riêng, để người chơi phân biệt màu bằng cả gương mặt. Màu xanh ngọc xuất hiện từ màn 13.')}</p>
+       <ol class="colors">${colors.map((c,i)=>`<li>${cap(i+1,i+1)}<span><span class="sr">${i+1}: </span>${c} · ${moods[i]}</span></li>`).join('')}</ol>`+
+      ul([
+        t(`Red angry and blue gentle are set. The other six expressions are proposed: green sleepy, yellow worried, pink shy, orange excited, purple mischievous, cyan cool. `,`Đỏ giận dữ và xanh dương hiền hòa đã chốt. Sáu biểu cảm còn lại là đề xuất: xanh lá buồn ngủ, vàng lo lắng, hồng e thẹn, cam hào hứng, tím tinh nghịch, xanh ngọc ngầu. `)+`<i>${prop}</i>`,
+        t(`The sleepy green duck is awake with half-closed, droopy eyes. It must look different from a sleeping duck further back, which has its eyes fully closed.`,`Vịt xanh lá buồn ngủ vẫn đang thức, mắt lim dim và sụp xuống. Nó phải trông khác vịt đang ngủ ở sâu bên trong, vốn nhắm hẳn mắt.`)
+      ]))+
+    ent(nm('Duck','Duck'),params([
+      [t('Base rig','Rig cơ bản'),tl([['One duck rig shared by all 8 colors, with squash and stretch.','Một rig chú vịt dùng chung cho cả 8 màu, có co giãn (squash and stretch).'],['The expression layer (eyes, brows, beak shape) swaps per color.','Lớp biểu cảm (mắt, lông mày, dáng mỏ) đổi theo màu.'],['The beak, wings and tail follow the squash.','Mỏ, cánh và đuôi co giãn theo thân.'],['Build and approve it first: every other duck animation reuses it.','Làm và duyệt rig trước: mọi chuyển động duck khác đều dùng lại rig này.']])],
+      [t('Awake / asleep','Thức / ngủ'),tl([['Front ducks (next to the opening, or on the Center Floor) are awake: subtle breathing and jiggle, an occasional blink, offset per duck so a row does not move in sync.','Duck đứng đầu (sát cửa, hoặc trên sân) thì thức: thở và rung nhẹ, thỉnh thoảng chớp mắt, lệch nhịp giữa các duck để một hàng không chuyển động giống hệt nhau.'],['Ducks further back sleep with their eyes closed and head tucked a little, with optional very slow breathing.','Duck nằm sâu hơn ngủ, mắt nhắm và hơi rụt đầu, có thể thở rất chậm.'],['Expressions must read in both orientations.','Biểu cảm phải dễ nhìn ở cả hai chiều.'],['Keep the idle cheap: many ducks are on screen.','Idle phải nhẹ vì trên màn hình có nhiều duck.']])],
+      [anim(1),t('Level start: ducks drop into their containers one by one.','Bắt đầu màn: duck rơi vào container lần lượt từng con.')],
+      [anim(2),tl([['Selected: the selected group (1 to 4 ducks, in a container or on the floor) shows a stroke outline highlight.','Được chọn: nhóm được chọn (1 đến 4 duck, trong container hoặc trên sân) hiện viền sáng (stroke outline).'],['It stays highlighted until the move is over.','Viền giữ tới khi nước đi chạy xong.'],['Deselect: the group settles back down.','Bỏ chọn: nhóm trở lại như cũ.']])],
+      [anim(3),tl([['Move: ducks hop out of the opening one after another and walk tile by tile, in a line, to the nearest free tiles.','Di chuyển: duck lần lượt nhảy khỏi cửa và đi từng ô, nối đuôi nhau, tới các ô trống gần nhất.'],['Each one settles on its tile with a small squash and stays awake.','Tới nơi, mỗi duck co nhẹ trên ô của nó và vẫn thức.'],['Floor shapes change per level, so a walk cycle and a turn are needed, not only a straight path.','Hình sân đổi theo màn nên cần chu kỳ đi bộ và động tác rẽ, không chỉ đi thẳng.']])],
+      [anim(4),tl([['Wake up: the sleeping duck gives a small stretch or wing shake, opens its eyes and shows its color’s expression, then goes into the awake idle.','Thức dậy: vịt đang ngủ vươn mình hoặc rũ cánh, mở mắt và hiện biểu cảm của màu đó, rồi chuyển sang idle thức.'],['Also used when a house opens and after Remove swaps.','Cũng dùng khi nhà mở và sau khi Remove đổi chỗ.'],['The reverse (falling asleep when a duck enters in front) can be a simple eye close.','Chiều ngược lại (ngủ khi có duck vào đứng trước) chỉ cần nhắm mắt lại.']])]]),'',vid('anim-core.mp4',t('Core game ticket video: levels 2 to 4, select, move and squad complete.','Video ticket Core game: màn 2 đến 4, chọn, di chuyển và đủ squad.')))+
     ent(nm('Container','Container'),params([
-      [anim(1),tl([['Squad complete: the 4 buddies wake up and cheer in party hats, confetti streamers burst out, then the container and the squad dissolve in sparkles and clear.','Đủ squad: 4 buddy thức dậy, đội mũ tiệc ăn mừng, pháo giấy dây bắn ra, rồi container và squad tan thành lấp lánh và biến mất.'],['Works for all 8 colors (color-tinted hats and confetti are optional).','Dùng cho cả 8 màu (mũ và pháo giấy theo màu là tùy chọn).'],['It must end on a clear beat, because a house of the same color starts opening from it.','Phải kết thúc bằng một nhịp rõ ràng vì nhà cùng màu bắt đầu mở từ đó.'],['Duration: TBD with dev.','Thời lượng: Chưa chốt, thống nhất với dev.']])]
+      [anim(1),tl([['Squad complete: the 4 ducks wake up and cheer in party hats, confetti streamers burst out, then the container and the squad dissolve in sparkles and clear.','Đủ squad: 4 duck thức dậy, đội mũ tiệc ăn mừng, pháo giấy dây bắn ra, rồi container và squad tan thành lấp lánh và biến mất.'],['Works for all 8 colors (color-tinted hats and confetti are optional).','Dùng cho cả 8 màu (mũ và pháo giấy theo màu là tùy chọn).'],['It must end on a clear beat, because a house of the same color starts opening from it.','Phải kết thúc bằng một nhịp rõ ràng vì nhà cùng màu bắt đầu mở từ đó.'],['Duration: TBD with dev.','Thời lượng: Chưa chốt, thống nhất với dev.']])]
     ]))+
     ent(t('Level win','Thắng màn'),params([
       [anim(1),tl([['Full-screen “Squad Sort” logo with fireworks and confetti.','Logo “Squad Sort” toàn màn hình với pháo hoa và pháo giấy.'],['“Tap to Skip!”','“Tap to Skip!”']])],
@@ -1465,15 +1475,15 @@ function view(l){
 
   const an=t('Animation','Chuyển động'),look=t('Look','Hình ảnh');
   B['element-object-concept']=
-    ent(N.el1,params([[look,t('Dark grey stone cube with small “?” marks.','Khối đá xám đậm có các dấu “?” nhỏ.')],[an,tl([['The stone shell cracks and drops away.','Lớp vỏ đá nứt và rơi ra.'],['The colored buddy underneath shows and wakes up with its face (reuses Wake up).','Buddy có màu bên dưới hiện ra và thức dậy với gương mặt của nó (dùng lại Thức dậy).'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]),'',vid('anim-hidden.mp4',t('Elements ticket video: level 7 win, the “Hidden Unlocked!” popup, then hidden buddies in level 8.','Video ticket Elements: thắng màn 7, popup “Hidden Unlocked!”, rồi buddy ẩn ở màn 8.')))+
-    ent(N.el2,params([[look,t('A tall house in one buddy color, wooden plank walls, a small window at the top and a cream base with a door of the same color.','Ngôi nhà cao một màu buddy, tường ván gỗ, cửa sổ nhỏ phía trên và chân nhà màu kem có cửa cùng màu.')],[an,tl([['The matching squad clears (end of Squad complete).','Squad cùng màu biến mất (cuối Đủ squad).'],['The house roof plays a disappearing animation, then the walls lift away and the house becomes a normal container.','Mái nhà chạy hiệu ứng biến mất, rồi tường nhà nhấc lên và ngôi nhà thành container thường.'],['The buddies inside wake up; the one nearest the opening shows its face and can be selected.','Các buddy bên trong thức dậy; buddy gần cửa nhất hiện mặt và chọn được.'],['The door faces the Center Floor in both top and bottom positions.','Cửa luôn quay ra sân, ở cả vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]),'',vid('anim-house.mp4',t('Elements ticket video: level 23, houses open after their squads clear.','Video ticket Elements: màn 23, các ngôi nhà mở sau khi squad cùng màu biến mất.')))+
-    ent(N.el3,params([[look,tl([['A normal container covered by a block of light-blue ice, with a counter badge on top.','Container thường bị phủ một khối băng xanh nhạt, có huy hiệu số đếm phía trên.'],['The buddies show through the ice.','Nhìn xuyên băng thấy các buddy.']])],[an,tl([['Idle: the buddies inside show through the ice and stay asleep.','Idle: nhìn xuyên băng thấy các buddy, chúng vẫn ngủ.'],['Counter drop: right after Squad complete, the counter ticks down and the ice cracks one stage more, so the player sees cause and effect.','Giảm số đếm: ngay sau Đủ squad, số đếm giảm và băng nứt thêm một nấc, để người chơi thấy rõ nguyên nhân và kết quả.'],['At 0 the ice shatters into shards and falls away; the front buddy wakes up (reuses Wake up).','Về 0 thì băng vỡ thành mảnh và rơi xuống; buddy đứng đầu thức dậy (dùng lại Thức dậy).'],['Crack stages must work for different start values (for example 1 to 5); number of stages: TBD.','Các nấc nứt phải dùng được cho nhiều giá trị ban đầu (ví dụ 1 đến 5); số nấc: Chưa chốt.'],['Works in top and bottom positions.','Dùng được ở vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]))+
-    ent(N.el4,params([[look,t('A normal container with a round no-entry sign in the blocked color at its opening.','Container thường có biển cấm tròn mang màu bị chặn ở cửa.')],[an,tl([['When a group of the blocked color is selected and the player taps this container, the sign flashes and the group gives a “no” shake in place.','Khi đang chọn nhóm màu bị chặn mà người chơi chạm container này, biển cấm nhấp nháy và nhóm lắc “không” tại chỗ.'],['Nothing moves in.','Không buddy nào đi vào.'],['The sign must not look like the whole container is locked, and must read for all 8 colors in top and bottom positions.','Biển cấm không được trông như cả container bị khóa, và phải dễ nhìn với cả 8 màu ở vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]));
+    ent(N.el1,params([[look,t('Dark grey stone cube with small “?” marks.','Khối đá xám đậm có các dấu “?” nhỏ.')],[an,tl([['The stone shell cracks and drops away.','Lớp vỏ đá nứt và rơi ra.'],['The colored duck underneath shows and wakes up with its face (reuses Wake up).','Duck có màu bên dưới hiện ra và thức dậy với gương mặt của nó (dùng lại Thức dậy).'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]),'',vid('anim-hidden.mp4',t('Elements ticket video: level 7 win, the “Hidden Unlocked!” popup, then hidden ducks in level 8.','Video ticket Elements: thắng màn 7, popup “Hidden Unlocked!”, rồi duck ẩn ở màn 8.')))+
+    ent(N.el2,params([[look,t('A tall house in one duck color, wooden plank walls, a small window at the top and a cream base with a door of the same color.','Ngôi nhà cao một màu duck, tường ván gỗ, cửa sổ nhỏ phía trên và chân nhà màu kem có cửa cùng màu.')],[an,tl([['The matching squad clears (end of Squad complete).','Squad cùng màu biến mất (cuối Đủ squad).'],['The house roof plays a disappearing animation, then the walls lift away and the house becomes a normal container.','Mái nhà chạy hiệu ứng biến mất, rồi tường nhà nhấc lên và ngôi nhà thành container thường.'],['The ducks inside wake up; the one nearest the opening shows its face and can be selected.','Các duck bên trong thức dậy; duck gần cửa nhất hiện mặt và chọn được.'],['The door faces the Center Floor in both top and bottom positions.','Cửa luôn quay ra sân, ở cả vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]),'',vid('anim-house.mp4',t('Elements ticket video: level 23, houses open after their squads clear.','Video ticket Elements: màn 23, các ngôi nhà mở sau khi squad cùng màu biến mất.')))+
+    ent(N.el3,params([[look,tl([['A normal container covered by a block of light-blue ice, with a counter badge on top.','Container thường bị phủ một khối băng xanh nhạt, có huy hiệu số đếm phía trên.'],['The ducks show through the ice.','Nhìn xuyên băng thấy các duck.']])],[an,tl([['Idle: the ducks inside show through the ice and stay asleep.','Idle: nhìn xuyên băng thấy các duck, chúng vẫn ngủ.'],['Counter drop: right after Squad complete, the counter ticks down and the ice cracks one stage more, so the player sees cause and effect.','Giảm số đếm: ngay sau Đủ squad, số đếm giảm và băng nứt thêm một nấc, để người chơi thấy rõ nguyên nhân và kết quả.'],['At 0 the ice shatters into shards and falls away; the front duck wakes up (reuses Wake up).','Về 0 thì băng vỡ thành mảnh và rơi xuống; duck đứng đầu thức dậy (dùng lại Thức dậy).'],['Crack stages must work for different start values (for example 1 to 5); number of stages: TBD.','Các nấc nứt phải dùng được cho nhiều giá trị ban đầu (ví dụ 1 đến 5); số nấc: Chưa chốt.'],['Works in top and bottom positions.','Dùng được ở vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]))+
+    ent(N.el4,params([[look,t('A normal container with a round no-entry sign in the blocked color at its opening.','Container thường có biển cấm tròn mang màu bị chặn ở cửa.')],[an,tl([['When a group of the blocked color is selected and the player taps this container, the sign flashes and the group gives a “no” shake in place.','Khi đang chọn nhóm màu bị chặn mà người chơi chạm container này, biển cấm nhấp nháy và nhóm lắc “không” tại chỗ.'],['Nothing moves in.','Không duck nào đi vào.'],['The sign must not look like the whole container is locked, and must read for all 8 colors in top and bottom positions.','Biển cấm không được trông như cả container bị khóa, và phải dễ nhìn với cả 8 màu ở vị trí trên và dưới.'],['Exact effect: TBD, the artist proposes a version for review.','Hiệu ứng chính xác: Chưa chốt, họa sĩ đề xuất một bản để duyệt.']])]]));
 
   B['booster-object-concept']=
-    ent(N.bo1,params([[look,t('Yellow curved arrow on a green button, red count badge.','Mũi tên cong màu vàng trên nút xanh lá, huy hiệu đếm màu đỏ.')],[an,tl([['Full-screen “◀◀ REW” tape rewind overlay with chevrons.','Lớp phủ tua băng “◀◀ REW” toàn màn hình với các mũi tên.'],['The last move plays backwards: buddies walk back to where they were (reverse of Move).','Nước vừa đi chạy ngược lại: buddy đi về chỗ cũ (ngược với Di chuyển).'],['A revealed hidden buddy stays revealed.','Buddy ẩn đã hiện màu thì vẫn giữ màu.']])]]),'',vid('anim-rewind.mp4',t('Boosters ticket video: level 4 win, then the Undo tutorial and “◀◀ REW” rewind in level 5.','Video ticket Boosters: thắng màn 4, rồi hướng dẫn Hoàn tác và hiệu ứng “◀◀ REW” ở màn 5.')))+
-    ent(N.bo2,params([[look,t('Purple and white tornado on a green button.','Lốc xoáy tím trắng trên nút xanh lá.')],[an,tl([['A purple and white tornado (matching the icon) spins over the picked container.','Lốc xoáy tím trắng (giống biểu tượng) xoáy trên container được chọn.'],['Its buddies hop into a new order and settle; the new front buddy wakes up.','Các buddy bên trong nhảy sang thứ tự mới rồi đứng yên; buddy mới đứng đầu thức dậy.'],['Floor buddies stay.','Buddy trên sân giữ nguyên.'],['Exact effect: proposal to review.','Hiệu ứng chính xác: đề xuất, cần duyệt.']])]]),'',vid('anim-shuffle.mp4',t('Boosters ticket video: level 11, the Shuffle tutorial (“Tap, then pick a container to shuffle”) and the tornado on one container.','Video ticket Boosters: màn 11, hướng dẫn Xáo trộn (“Tap, then pick a container to shuffle”) và lốc xoáy trên một container.')))+
-    ent(N.bo3,params([[look,t('Green button with a remove (✕) icon, red count badge.','Nút xanh lá có biểu tượng xóa (✕), huy hiệu đếm màu đỏ.')],[an,tl([['The target container glows.','Container đích phát sáng.'],['Buddies of other colors and buddies of the chosen color swap places with a quick hop, extra chosen-color buddies jump in to fill it, then the squad cheers in party hats and dissolves in sparkles (reuses Squad complete).','Buddy khác màu và buddy màu được chọn đổi chỗ bằng một cú nhảy nhanh, buddy màu được chọn nhảy thêm vào cho đầy, rồi squad đội mũ tiệc ăn mừng và tan thành lấp lánh (dùng lại Đủ squad).'],['Swapped-out buddies now nearest an opening wake up.','Buddy bị đổi ra mà giờ gần cửa nhất thì thức dậy.'],['A hidden buddy of the chosen color can be swapped in; it reveals and clears with the squad.','Buddy ẩn đúng màu được chọn vẫn được đổi vào, hiện màu và biến mất cùng squad.'],['Also plays for the free Remove on Revive.','Cũng chạy khi được Remove miễn phí lúc hồi sinh.']])]]));
+    ent(N.bo1,params([[look,t('Yellow curved arrow on a green button, red count badge.','Mũi tên cong màu vàng trên nút xanh lá, huy hiệu đếm màu đỏ.')],[an,tl([['Full-screen “◀◀ REW” tape rewind overlay with chevrons.','Lớp phủ tua băng “◀◀ REW” toàn màn hình với các mũi tên.'],['The last move plays backwards: ducks walk back to where they were (reverse of Move).','Nước vừa đi chạy ngược lại: duck đi về chỗ cũ (ngược với Di chuyển).'],['A revealed hidden duck stays revealed.','Duck ẩn đã hiện màu thì vẫn giữ màu.']])]]),'',vid('anim-rewind.mp4',t('Boosters ticket video: level 4 win, then the Undo tutorial and “◀◀ REW” rewind in level 5.','Video ticket Boosters: thắng màn 4, rồi hướng dẫn Hoàn tác và hiệu ứng “◀◀ REW” ở màn 5.')))+
+    ent(N.bo2,params([[look,t('Purple and white tornado on a green button.','Lốc xoáy tím trắng trên nút xanh lá.')],[an,tl([['A purple and white tornado (matching the icon) spins over the picked container.','Lốc xoáy tím trắng (giống biểu tượng) xoáy trên container được chọn.'],['Its ducks hop into a new order and settle; the new front duck wakes up.','Các duck bên trong nhảy sang thứ tự mới rồi đứng yên; duck mới đứng đầu thức dậy.'],['Floor ducks stay.','Duck trên sân giữ nguyên.'],['Exact effect: proposal to review.','Hiệu ứng chính xác: đề xuất, cần duyệt.']])]]),'',vid('anim-shuffle.mp4',t('Boosters ticket video: level 11, the Shuffle tutorial (“Tap, then pick a container to shuffle”) and the tornado on one container.','Video ticket Boosters: màn 11, hướng dẫn Xáo trộn (“Tap, then pick a container to shuffle”) và lốc xoáy trên một container.')))+
+    ent(N.bo3,params([[look,t('Green button with a remove (✕) icon, red count badge.','Nút xanh lá có biểu tượng xóa (✕), huy hiệu đếm màu đỏ.')],[an,tl([['The target container glows.','Container đích phát sáng.'],['Ducks of other colors and ducks of the chosen color swap places with a quick hop, extra chosen-color ducks jump in to fill it, then the squad cheers in party hats and dissolves in sparkles (reuses Squad complete).','Duck khác màu và duck màu được chọn đổi chỗ bằng một cú nhảy nhanh, duck màu được chọn nhảy thêm vào cho đầy, rồi squad đội mũ tiệc ăn mừng và tan thành lấp lánh (dùng lại Đủ squad).'],['Swapped-out ducks now nearest an opening wake up.','Duck bị đổi ra mà giờ gần cửa nhất thì thức dậy.'],['A hidden duck of the chosen color can be swapped in; it reveals and clears with the squad.','Duck ẩn đúng màu được chọn vẫn được đổi vào, hiện màu và biến mất cùng squad.'],['Also plays for the free Remove on Revive.','Cũng chạy khi được Remove miễn phí lúc hồi sinh.']])]]));
 
   /* ===== 4. SFX & haptics ===== */
   /* FIXED: the UI rows are the same in every project. PER GAME: replace the core, element and booster rows.
@@ -1487,17 +1497,17 @@ function view(l){
     ['Tap','ui',t('The player taps the screen','Người chơi chạm vào màn hình'),1],
     ['Coin Reward','ui',t('The player earns coins','Người chơi nhận xu'),0],
     ['Booster Reward','ui',t('The player earns a booster','Người chơi nhận công cụ hỗ trợ'),0],
-    ['Buddy Select','core',t('The player selects a group (container or floor)','Người chơi chọn một nhóm (trong container hoặc trên sân)'),1],
-    ['Buddy Move','core',t('Buddies hop out and walk to tiles or into a container','Buddy nhảy ra và đi tới ô sân hoặc vào container'),1],
-    ['Squad Complete','core',t('A container fills with 4 of one color and clears','Container đủ 4 buddy cùng màu và biến mất'),2],
-    ['Hidden Reveal','el',t('A hidden buddy shows its color','Buddy ẩn hiện màu'),1],
+    ['Duck Select','core',t('The player selects a group (container or floor)','Người chơi chọn một nhóm (trong container hoặc trên sân)'),1],
+    ['Duck Move','core',t('Ducks hop out and walk to tiles or into a container','Duck nhảy ra và đi tới ô sân hoặc vào container'),1],
+    ['Squad Complete','core',t('A container fills with 4 of one color and clears','Container đủ 4 duck cùng màu và biến mất'),2],
+    ['Hidden Reveal','el',t('A hidden duck shows its color','Duck ẩn hiện màu'),1],
     ['House Open','el',t('A house opens after its matching squad clears','Ngôi nhà mở cửa sau khi squad cùng màu biến mất'),2],
     ['Ice Crack','el',t('The counter on a Locked Container drops','Số đếm trên Locked Container giảm'),1],
     ['Ice Break','el',t('A Locked Container breaks free at 0','Locked Container vỡ băng khi về 0'),2],
     ['Entry Blocked','el',t('A group tries to enter a Restricted Container of its color','Một nhóm cố đi vào Restricted Container chặn màu của nó'),1],
     ['Undo','bo',t('Undo rewinds the last move (tape rewind sound)','Hoàn tác tua lại nước vừa đi (tiếng tua băng)'),1],
-    ['Shuffle','bo',t('Shuffle mixes the buddies in the picked container','Xáo trộn trộn lại các buddy trong container được chọn'),2],
-    ['Remove','bo',t('Remove: buddies swap, the container fills and the squad clears','Remove: buddy đổi chỗ, container được lấp đầy và squad biến mất'),3]
+    ['Shuffle','bo',t('Shuffle mixes the ducks in the picked container','Xáo trộn trộn lại các duck trong container được chọn'),2],
+    ['Remove','bo',t('Remove: ducks swap, the container fills and the squad clears','Remove: duck đổi chỗ, container được lấp đầy và squad biến mất'),3]
   ];
   B['sfx--haptics']=table(t('SFX and haptics','Âm thanh và rung'),
     [t('Name','Tên'),t('Category','Nhóm'),t('Plays when','Phát khi'),t('Haptic','Rung')],
@@ -1741,6 +1751,13 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('1 Dec 2026','1/12/2026'),
+      ent(t('Buddies become ducks','Buddy đổi thành duck'),ul([
+        t(`Every buddy is now a duck. The word “buddy” is replaced by “duck” across the GDD (older change notes keep the old word).`,`Toàn bộ buddy đổi thành duck. Từ “buddy” được thay bằng “duck” trong cả GDD (các change note cũ giữ nguyên từ cũ).`),
+        t(`3.2: 8 ducks in 8 colors, each with its own expression. Red angry and blue gentle are set; the other six are proposed.`,`3.2: 8 duck với 8 màu, mỗi màu một biểu cảm. Đỏ giận dữ và xanh dương hiền hòa đã chốt; sáu màu còn lại là đề xuất.`),
+        t(`A sleeping duck now has its eyes closed instead of being a plain faceless block. Rig, idle and wake-up notes updated to match.`,`Duck đang ngủ giờ nhắm mắt, không còn là khối trơn không mặt. Đã cập nhật ghi chú rig, idle và thức dậy cho khớp.`),
+        t(`Demos and the play-screen sketch now draw ducks.`,`Demo và hình minh họa màn chơi giờ vẽ duck.`)
+      ])))+
     day(t('30 Nov 2026','30/11/2026'),
       ent(t('Animation tickets','Ticket animation'),ul([
         t(`Brought the Asana animation tickets (Core game, Elements, Boosters) into section 3: buddy rig, awake and asleep states, stroke highlight on select, move, wake up, squad complete, and each element and booster animation.`,`Đưa nội dung ticket animation trên Asana (Core game, Elements, Boosters) vào mục 3: rig buddy, trạng thái thức và ngủ, viền sáng khi chọn, di chuyển, thức dậy, đủ squad, và chuyển động của từng yếu tố và công cụ.`),
@@ -1805,23 +1822,23 @@ function view(l){
   /* ----- hero ----- */
   /* PER GAME: one legend row per part of the play-screen sketch (A to E), matching the part-A … part-E groups in fieldSVG */
   const legend=[
-    ['A',t('Top containers','Container phía trên'),t('Open at the bottom. Front buddy has a face; the rest sleep. “?” is a hidden buddy.','Mở ở đáy. Buddy đứng đầu có mặt; các con còn lại đang ngủ. “?” là buddy ẩn.')],
-    ['B',t('Center Floor','Sân'),t('Tiles where buddies wait. Shape and size change per level.','Các ô để buddy đứng chờ. Hình dạng và kích thước đổi theo màn.')],
+    ['A',t('Top containers','Container phía trên'),t('Open at the bottom. Front duck has a face; the rest sleep. “?” is a hidden duck.','Mở ở đáy. Duck đứng đầu có mặt; các con còn lại đang ngủ. “?” là duck ẩn.')],
+    ['B',t('Center Floor','Sân'),t('Tiles where ducks wait. Shape and size change per level.','Các ô để duck đứng chờ. Hình dạng và kích thước đổi theo màn.')],
     ['C',t('Bottom containers','Container phía dưới'),t('Open at the top, facing the floor.','Mở ở đỉnh, quay về phía sân.')],
-    ['D',t('Buddies on the floor','Buddy trên sân'),t('Tap one to pick its color group and send it to a container.','Chạm một con để chọn nhóm cùng màu và đưa vào container.')]
+    ['D',t('Ducks on the floor','Duck trên sân'),t('Tap one to pick its color group and send it to a container.','Chạm một con để chọn nhóm cùng màu và đưa vào container.')]
   ];
   const hero=`<div class="hero" id="top" data-sec="top" data-spy="top">
     <div>
       <h1>${GAME}</h1>
       <p class="kind">${ui.sub}</p>
-      <p class="pitch">${t(`Tap containers to walk jelly buddies out onto the Center Floor and back in, until every buddy stands in a full squad of four of one color.`,
-                           `Chạm container để đưa các buddy thạch ra sân rồi vào lại, cho tới khi mọi buddy đứng trong một squad đủ bốn con cùng màu.`)}</p>
+      <p class="pitch">${t(`Tap containers to walk ducks out onto the Center Floor and back in, until every duck stands in a full squad of four of one color.`,
+                           `Chạm container để đưa các duck thạch ra sân rồi vào lại, cho tới khi mọi duck đứng trong một squad đủ bốn con cùng màu.`)}</p>
       <ul class="legend">${legend.map(g=>`<li><button type="button" data-part="${g[0]}" aria-pressed="false"><span class="pinl" data-nosearch>${g[0]}</span><span><b>${g[1]}</b><span class="d">${g[2]}</span></span></button></li>`).join('')}</ul>
     </div>
     <figure class="field${paused?' paused':''}" id="field">
-      <div class="field-box">${fieldSVG(t('Animated sketch of a play screen: four containers on top, a tiled Center Floor in the middle, three containers below. Two red buddies walk from a top container across the Center Floor into a bottom container and the red squad clears.','Hình động màn chơi: bốn container ở trên, sân lát ô ở giữa, ba container ở dưới. Hai buddy đỏ đi từ container trên qua sân vào container dưới và squad đỏ biến mất.'))}</div>
+      <div class="field-box">${fieldSVG(t('Animated sketch of a play screen: four containers on top, a tiled Center Floor in the middle, three containers below. Two red ducks walk from a top container across the Center Floor into a bottom container and the red squad clears.','Hình động màn chơi: bốn container ở trên, sân lát ô ở giữa, ba container ở dưới. Hai duck đỏ đi từ container trên qua sân vào container dưới và squad đỏ biến mất.'))}</div>
       <div class="field-foot"><button type="button" class="pause" id="pauseBtn">${paused?ui.play:ui.pause}</button></div>
-      <figcaption>${t(`Sketch based on level 10–13 layouts: a red pair walks out, crosses the Center Floor and completes a squad. Hover the legend to highlight each part.`,`Minh họa dựa trên bố cục màn 10–13: cặp buddy đỏ đi ra, băng qua sân và hoàn thành squad. Rê chuột vào chú thích để làm nổi bật từng phần.`)}</figcaption>
+      <figcaption>${t(`Sketch based on level 10–13 layouts: a red pair walks out, crosses the Center Floor and completes a squad. Hover the legend to highlight each part.`,`Minh họa dựa trên bố cục màn 10–13: cặp duck đỏ đi ra, băng qua sân và hoàn thành squad. Rê chuột vào chú thích để làm nổi bật từng phần.`)}</figcaption>
     </figure>
   </div>`;
 
