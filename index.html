@@ -1144,8 +1144,8 @@ function view(l){
          </ul>`)+
       panel(t('Logic','Cách hoạt động'),
         kv([
-          [t('Shows','Hiện'),t(`Each time the Victory screen opens.`,`Mỗi lần màn hình chiến thắng mở.`)],
-          [t('Hidden','Ẩn'),t(`All elements unlocked: hide the module, re-center the UI.`,`Đã mở hết yếu tố: ẩn phần này, căn giữa lại giao diện.`)],
+          [t('Shows','Hiện'),t(`Each time the Victory screen opens, so from level 6. Levels 1–5 have no Victory screen (see 2.2).`,`Mỗi lần màn hình chiến thắng mở, tức là từ màn 6. Màn 1–5 không có màn hình chiến thắng (xem 2.2).`)],
+          [t('Hidden','Ẩn'),t(`After the last element unlocks: hidden on every later Victory screen, the UI re-centers.`,`Sau khi mở yếu tố cuối cùng: ẩn ở mọi màn hình chiến thắng sau đó, giao diện căn giữa lại.`)],
           [nm('Total','Tổng'),`<code>${t('next unlock level − previous unlock level','màn mở tiếp theo − màn mở trước đó')}</code>`],
           [nm('Current','Hiện tại'),`<code>${t('completed level − previous unlock level + 1','màn vừa xong − màn mở trước đó + 1')}</code>`]
         ]))+
@@ -1161,39 +1161,33 @@ function view(l){
         `<p>${t(`Elements unlock at 5 and 10. After level 7 the bar shows “3/5”.`,`Yếu tố mở ở màn 5 và 10. Sau màn 7 thanh hiện “3/5”.`)}</p>`))+
 
     sys(nm('Win screen bonus','Thưởng thêm ở màn hình thắng'),
-      lead(t(`On the Victory screen, a swinging needle picks a multiplier for the level’s coins. The player watches a rewarded ad to get it.`,
-             `Ở màn hình chiến thắng, kim lắc chọn hệ số nhân cho số xu của màn. Người chơi xem quảng cáo có thưởng để nhận.`))+
-      panel(t('Try it','Thử ngay'),
-        `<div class="gauge${G.swing?'':' stopped'}" id="gauge">${gaugeSVG(t('Half-circle bonus gauge with five segments: ×2, ×3, ×5, ×3, ×2, and a needle from the bottom center.','Đồng hồ thưởng hình bán nguyệt gồm năm ô: ×2, ×3, ×5, ×3, ×2, kim nằm ở giữa phía dưới.'))}
-           <p class="gbase">${t(`Base reward: ${GBASE} coins`,`Phần thưởng gốc: ${GBASE} xu`)}</p></div>
-         <div class="gctl" data-nosearch>
-           <span><span class="pinl" aria-hidden="true">C</span><button type="button" class="gbtn primary" id="gBonus">${G.swing?ui.bonus:(G.res?ui.again:ui.swing)}</button></span>
-           <span><span class="pinl" aria-hidden="true">D</span><button type="button" class="gbtn" id="gNext">${ui.next}</button></span>
-         </div>
-         <p class="gres" id="gRes" aria-live="polite" data-nosearch>${gaugeMsg(l)}</p>`,
-        t('Sketch only. Speed and odds are not final.','Chỉ là minh họa. Tốc độ và tỉ lệ chưa chốt.'))+
+      lead(t(`From level 11, the Victory screen has a Bonus button next to Next Level. Bonus doubles the level’s coins after a rewarded ad.`,
+             `Từ màn 11, màn hình chiến thắng có nút Thưởng thêm bên cạnh nút Màn tiếp theo. Thưởng thêm nhân đôi số xu của màn sau khi xem quảng cáo có thưởng.`))+
+      tiles([
+        [`${GBASE}`,t('Base reward (coins)','Thưởng gốc (xu)')],
+        ['×2',t('Bonus multiplier','Hệ số Thưởng thêm')],
+        [`${GBASE*2}`,t('Coins with Bonus','Số xu khi chọn Thưởng thêm')]
+      ])+
       panel(t('Parts','Thành phần'),
         `<ul class="parts">
-          <li><span class="pinl" data-nosearch>A</span><span><b>${nm('Bonus gauge','Đồng hồ thưởng')}</b><span class="d">${t(`Half circle: ×2 | ×3 | ×5 | ×3 | ×2.`,`Bán nguyệt: ×2 | ×3 | ×5 | ×3 | ×2.`)}</span></span></li>
-          <li><span class="pinl" data-nosearch>B</span><span><b>${nm('Needle','Kim chỉ')}</b><span class="d">${t(`Swings left and right non-stop.`,`Lắc qua lại liên tục.`)}</span></span></li>
-          <li><span class="pinl" data-nosearch>C</span><span><b>${nm('Bonus button','Nút Thưởng thêm')}</b><span class="d">${t(`Video icon. Stops the needle, plays the ad.`,`Có biểu tượng video. Dừng kim, phát quảng cáo.`)}</span></span></li>
-          <li><span class="pinl" data-nosearch>D</span><span><b>${nm('Next Level button','Nút Màn tiếp theo')}</b><span class="d">${t(`Base reward only.`,`Chỉ nhận thưởng gốc.`)}</span></span></li>
+          <li><span class="pinl" data-nosearch>A</span><span><b>${nm('Bonus button','Nút Thưởng thêm')}</b><span class="d">${t(`Video icon and “×2”. Plays the ad, then gives ${GBASE*2} coins.`,`Có biểu tượng video và “×2”. Phát quảng cáo, rồi nhận ${GBASE*2} xu.`)}</span></span></li>
+          <li><span class="pinl" data-nosearch>B</span><span><b>${nm('Next Level button','Nút Màn tiếp theo')}</b><span class="d">${t(`Base reward only (${GBASE}).`,`Chỉ nhận thưởng gốc (${GBASE}).`)}</span></span></li>
         </ul>
-        <p class="upm-cap">${t('Placed between the element unlock progress bar and the buttons.','Nằm giữa thanh tiến độ mở khóa yếu tố và các nút.')}</p>`)+
+        <p class="upm-cap">${t('The two buttons sit side by side, below the element unlock progress bar.','Hai nút nằm cạnh nhau, dưới thanh tiến độ mở khóa yếu tố.')}</p>`)+
       panel(t('Flow','Diễn biến'),ol([
-        t(`Screen opens with the base reward (${GBASE}). Needle swings.`,`Màn hình mở với thưởng gốc (${GBASE}). Kim lắc.`),
-        t(`Tap <b>Bonus</b>: needle stops on the multiplier.`,`Chạm <b>Thưởng thêm</b>: kim dừng ở hệ số nhân.`),
-        t(`1 s pause, then the ad plays.`,`Chờ 1 giây, rồi phát quảng cáo.`),
-        t(`Ad ends: coins × multiplier (×3 → ${GBASE*3}).`,`Hết quảng cáo: xu × hệ số (×3 → ${GBASE*3}).`)
+        t(`Screen opens with the base reward (${GBASE}).`,`Màn hình mở với thưởng gốc (${GBASE}).`),
+        t(`Tap <b>Bonus</b>: the rewarded ad plays.`,`Chạm <b>Thưởng thêm</b>: phát quảng cáo có thưởng.`),
+        t(`Ad ends: coins × 2 (${GBASE*2}), then the next level loads.`,`Hết quảng cáo: xu × 2 (${GBASE*2}), rồi vào màn tiếp theo.`)
       ]))+
       panel(t('Edge cases','Trường hợp đặc biệt'),
         table(t('Win screen bonus edge cases','Trường hợp đặc biệt của thưởng thêm'),[t('Case','Trường hợp'),t('Result','Kết quả')],[
+          [t('Levels 1–10','Màn 1–10'),t('No Bonus button (see 2.2)','Không có nút Thưởng thêm (xem 2.2)')],
           [t('Ad closed early or failed','Quảng cáo tắt sớm hoặc lỗi'),t('Base reward only','Chỉ nhận thưởng gốc')],
           [t('No ad available','Không có quảng cáo'),t('Bonus button disabled','Nút Thưởng thêm bị mờ')],
-          [t('Daily ad limit reached','Hết lượt quảng cáo trong ngày'),t('Hide gauge and Bonus, re-center','Ẩn đồng hồ và nút Thưởng thêm, căn giữa lại')],
-          [t('1 s pause and ad','1 giây chờ và lúc quảng cáo chạy'),t('All input locked','Khóa mọi thao tác')]
+          [t('Daily ad limit reached','Hết lượt quảng cáo trong ngày'),t('Hide Bonus, Next Level re-centers','Ẩn nút Thưởng thêm, nút Màn tiếp theo căn giữa lại')],
+          [t('While the ad plays','Lúc quảng cáo chạy'),t('All input locked','Khóa mọi thao tác')]
         ],'compact')+
-        `<p class="note">${t(`Swing speed, segment multipliers and the daily ad limit are remote config.`,`Tốc độ kim, hệ số từng ô và giới hạn quảng cáo mỗi ngày nằm trong cấu hình từ xa.`)}</p>`))+
+        `<p class="note">${t(`The multiplier is <code>level_win_ad_multiplier</code> (×2). The daily ad limit is remote config.`,`Hệ số nhân là <code>level_win_ad_multiplier</code> (×2). Giới hạn quảng cáo mỗi ngày nằm trong cấu hình từ xa.`)}</p>`))+
 
     sys(nm('Reward ads slot (RV Slot)','Ô quảng cáo thưởng'),
       lead(t(`Watch a rewarded ad to get one extra empty container in the level.`,
@@ -1407,7 +1401,21 @@ function view(l){
       [t('Level 2 · Group blue','Màn 2 · Gom xanh dương'),t('Tap a blue container, then the other blue container.','Chạm một container xanh dương, rồi container xanh dương còn lại.'),
        t('Each blue container in turn','Lần lượt từng container xanh dương'),popup('Tap container to select ducks.<br>Tap other one to group them!','Chạm container để chọn duck.<br>Chạm cái còn lại để gom nhóm!'),dash],
       [t('Level complete','Hoàn thành màn'),t('Level 2 is cleared. The FTUE ends; level 3 has no hints.','Qua màn 2. FTUE kết thúc; màn 3 không còn gợi ý.'),dash,dash,t('Yes','Có')]
-    ],'wide steps-tbl');
+    ],'wide steps-tbl')+
+    table(t('Win screen by level','Màn hình thắng theo level'),
+      [t('Levels','Màn'),t('What the player sees','Người chơi thấy gì'),t('Coins','Xu'),t('Element unlock banner','Banner mở khóa yếu tố')],
+      [
+        [t('1–5','1–5'),t('No win screen. “Excellent!” text and a confetti burst over the board, then the next level loads.','Không có màn hình thắng. Chữ “Excellent!” và pháo giấy bắn ra trên bàn chơi, rồi vào màn tiếp theo.'),
+         t(`${GBASE}, added silently: no coin fly-in, no number shown.`,`${GBASE}, cộng ẩn: không có xu bay, không hiện số.`),dash],
+        [t('6–10','6–10'),t('Win screen with one big Next Level button in the center.','Màn hình thắng với một nút Màn tiếp theo lớn ở giữa.'),
+         t(`${GBASE}`,`${GBASE}`),t('Yes','Có')],
+        [t('11 and up','Từ 11 trở đi'),t('Win screen with two buttons: Next Level and Bonus. Bonus gives ×2 coins (see 1.3).','Màn hình thắng với hai nút: Màn tiếp theo và Thưởng thêm. Thưởng thêm cho ×2 xu (xem 1.3).'),
+         t(`${GBASE}, or ${GBASE*2} with Bonus`,`${GBASE}, hoặc ${GBASE*2} khi chọn Thưởng thêm`),t('Yes, until the last element unlocks','Có, tới khi mở yếu tố cuối cùng')]
+      ])+
+    ul([
+      t(`After the last element unlocks, the banner no longer shows on any later win screen (see 1.3).`,`Sau khi mở yếu tố cuối cùng, banner không còn hiện ở mọi màn hình thắng sau đó (xem 1.3).`),
+      t(`Levels 1–5 still count toward the first element unlock, even without a banner.`,`Màn 1–5 vẫn được tính vào tiến độ mở yếu tố đầu tiên, dù không có banner.`)
+    ]);
 
   /* PER GAME: one row per element, in unlock order */
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
@@ -1470,7 +1478,7 @@ function view(l){
     ]))+
     ent(t('Level win','Thắng màn'),params([
       [anim(1),tl([['Full-screen “Squad Sort” logo with fireworks and confetti.','Logo “Squad Sort” toàn màn hình với pháo hoa và pháo giấy.'],['“Tap to Skip!”','“Tap to Skip!”']])],
-      [anim(2),t('Win popup: “Level N”, “PERFECT!”, coin pile with the reward, Continue.','Popup thắng: “Level N”, “PERFECT!”, đống xu kèm số thưởng, nút Continue.')]
+      [anim(2),t('Levels 1–5: “Excellent!” text and a confetti burst over the board, no popup. From level 6: win popup with “Level N”, “PERFECT!”, the coin pile with the reward and the buttons for that level range (see 2.2).','Màn 1–5: chữ “Excellent!” và pháo giấy bắn ra trên bàn chơi, không có popup. Từ màn 6: popup thắng với “Level N”, “PERFECT!”, đống xu kèm số thưởng và các nút theo từng khoảng màn (xem 2.2).')]
     ]));
 
   const an=t('Animation','Chuyển động'),look=t('Look','Hình ảnh');
@@ -1529,7 +1537,7 @@ function view(l){
       `Values the team can change without releasing a new build.`,
       `Các thông số mà đội có thể chỉnh mà không cần phát hành bản game mới.`)}</p>`+
     rc(t('Level reward','Thưởng qua màn'),[
-      ['level_win_coin',t('Coins for completing a level','Số xu nhận khi hoàn thành màn'),'40',coin],
+      ['level_win_coin',t('Coins for completing a level','Số xu nhận khi hoàn thành màn'),'20',coin],
       ['level_win_ad_multiplier',t('Reward multiplier when the player watches the reward ad','Hệ số nhân thưởng khi người chơi xem quảng cáo thưởng'),'2.0×','×']
     ])+
     rc(t('Revive','Hồi sinh'),[
@@ -1751,6 +1759,13 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('6 Dec 2026','6/12/2026'),
+      ent(t('Win screen by level','Màn hình thắng theo level'),ul([
+        t(`2.2: levels 1–5 show only “Excellent!” and confetti, coins are added silently; levels 6–10 have one Next Level button; from level 11, Next Level and Bonus (×2).`,`2.2: màn 1–5 chỉ hiện “Excellent!” và pháo giấy, xu được cộng ẩn; màn 6–10 có một nút Màn tiếp theo; từ màn 11 có Màn tiếp theo và Thưởng thêm (×2).`),
+        t(`1.3 Win screen bonus: the swinging needle gauge (×2/×3/×5) is replaced by a fixed ×2 Bonus button after a rewarded ad, from level 11.`,`1.3 Thưởng thêm: bỏ đồng hồ kim lắc (×2/×3/×5), thay bằng nút Thưởng thêm ×2 cố định sau quảng cáo có thưởng, từ màn 11.`),
+        t(`1.3 Element unlock progress: shows from level 6, and is hidden on every win screen after the last element unlocks.`,`1.3 Tiến độ mở khóa yếu tố: hiện từ màn 6, và ẩn ở mọi màn hình thắng sau khi mở yếu tố cuối cùng.`),
+        t(`<code>level_win_coin</code> set to 20 to match the 20 coins on the win screen and the rest of the GDD (it said 40).`,`<code>level_win_coin</code> đổi thành 20 cho khớp với 20 xu trên màn hình thắng và phần còn lại của GDD (trước ghi 40).`)
+      ])))+
     day(t('1 Dec 2026','1/12/2026'),
       ent(t('Buddies become ducks','Buddy đổi thành duck'),ul([
         t(`Every buddy is now a duck. The word “buddy” is replaced by “duck” across the GDD (older change notes keep the old word).`,`Toàn bộ buddy đổi thành duck. Từ “buddy” được thay bằng “duck” trong cả GDD (các change note cũ giữ nguyên từ cũ).`),
