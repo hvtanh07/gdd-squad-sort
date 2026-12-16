@@ -1285,13 +1285,13 @@ function view(l){
       withEl+':'+ul([t(`${P.el1}: if the undone move had revealed it, it stays revealed after the rewind.`,`${P.el1}: nếu nước bị hoàn tác đã làm nó hiện màu thì sau khi tua lại nó vẫn giữ màu.`)])
     ]),unlockB(5),demo('undo'))+
     ent(N.bo2,ul([
-      t(`Tornado icon. Unlocks at level 11 with 3 free.`,`Biểu tượng lốc xoáy. Mở ở màn 11, tặng 3 lượt.`),
+      t(`Tornado icon. Unlocks at level 7 with 3 free.`,`Biểu tượng lốc xoáy. Mở ở màn 7, tặng 3 lượt.`),
       t(`Tap Shuffle, then pick a container. The ducks inside that container are mixed into a new order. In-game hint: “Tap, then pick a container to shuffle”.`,`Chạm Xáo trộn, rồi chọn một container. Các duck trong container đó được trộn sang thứ tự mới. Gợi ý trong game: “Tap, then pick a container to shuffle”.`),
       t(`The new front duck wakes up; the others sleep.`,`Duck mới đứng đầu thức dậy, các duck khác ngủ.`),
       t(`Ducks on the floor and in other containers stay where they are.`,`Duck trên sân và trong các container khác giữ nguyên chỗ.`),
       t(`How the new order is picked: TBD.`,`Cách chọn thứ tự mới: Chưa chốt.`),
       withEl+':'+ul([t(`${P.el1}: TBD.`,`${P.el1}: Chưa chốt.`),t(`${P.el3}: a frozen container cannot be picked. `,`${P.el3}: không chọn được container đang đóng băng. `)+`<i>${prop}</i>`,t(`${P.el4}: can be picked; its ducks are mixed as usual. `,`${P.el4}: chọn được; duck bên trong được trộn như bình thường. `)+`<i>${prop}</i>`])
-    ]),unlockB(11),demo('shuffleTubes'))+
+    ]),unlockB(7),demo('shuffleTubes'))+
     ent(N.bo3,ul([
       t(`The strongest booster: it fills one container with a whole squad of one color and clears it at once.`,`Công cụ mạnh nhất: lấp đầy một container bằng cả squad một màu và xóa ngay.`),
       t(`Tap Remove, then tap any visible duck: a front duck in a container or a duck on the floor. Its color is the chosen color.`,`Chạm Remove, rồi chạm một duck đang thấy được: duck đứng đầu trong container hoặc duck trên sân. Màu của nó là màu được chọn.`),
@@ -1312,7 +1312,7 @@ function view(l){
         t(`${P.el4}: it is never the target for its blocked color. `,`${P.el4}: không bao giờ làm container đích cho màu bị chặn. `)+`<i>${prop}</i>`
       ]),
       t(`Booster strength order: ${P.bo1} weak, ${P.bo2} medium, ${P.bo3} strong (remote config ids weak / medium / strong).`,`Thứ tự sức mạnh: ${P.bo1} yếu, ${P.bo2} vừa, ${P.bo3} mạnh (id trong cấu hình từ xa: weak / medium / strong).`)
-    ]),[t('Unlock level TBD','Màn mở chưa chốt'),t(`3 free`,`Tặng 3 lượt`)],demo('removeSquad'));
+    ]),unlockB(9),demo('removeSquad'));
 
   /* ===== 2. FTUE & tutorial ===== */
   B['ftue--tutorial']=`<p class="sec-intro">${t(
@@ -1400,16 +1400,16 @@ function view(l){
     [t('Booster','Công cụ'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn'),t('Free boosters','Số lượt tặng')],
     [
       [N.bo1,popup('Reverse your last move','Đảo ngược nước đi vừa rồi')+' '+t('(after the first move; arrow and a “Free” tag on the button)','(sau nước đi đầu tiên; mũi tên và nhãn “Free” trên nút)'),lvl(5),lvl(3)],
-      [N.bo2,popup('Shuffle a container','Xáo trộn một container'),lvl(11),lvl(3)],
-      [N.bo3,popup('Remove a color squad','Xóa một squad cùng màu'),tbd,lvl(3)]
+      [N.bo2,popup('Shuffle a container','Xáo trộn một container'),lvl(7),lvl(3)],
+      [N.bo3,popup('Remove a color squad','Xóa một squad cùng màu'),lvl(9),lvl(3)]
     ]);
 
   /* PER GAME: every element and booster with its unlock level, sorted by level */
   const stops=[
     [1,t('First tutorial','Hướng dẫn đầu tiên'),'ftue','ftue-steps','FTUE'],
-    [5,P.bo1,'boost','booster-mechanics'],[10,P.el1,'elem','elements-mechanics'],
-    [11,P.bo2,'boost','booster-mechanics'],[20,P.el2,'elem','elements-mechanics'],
-    [t('TBD','Chưa chốt'),P.bo3,'boost','booster-mechanics'],
+    [5,P.bo1,'boost','booster-mechanics'],[7,P.bo2,'boost','booster-mechanics'],
+    [9,P.bo3,'boost','booster-mechanics'],[10,P.el1,'elem','elements-mechanics'],
+    [20,P.el2,'elem','elements-mechanics'],
     [t('TBD','Chưa chốt'),P.el3,'elem','elements-mechanics'],
     [t('TBD','Chưa chốt'),P.el4,'elem','elements-mechanics']
   ];
@@ -1727,6 +1727,10 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('16 Dec 2026','16/12/2026'),
+      ent(t('Booster unlock levels','Màn mở khóa booster'),ul([
+        t(`${P.bo1} unlocks at level 5, ${P.bo2} at level 7 (was 11), ${P.bo3} at level 9 (was TBD). Updated the booster entries, the tutorial table and the unlock order.`,`${P.bo1} mở ở màn 5, ${P.bo2} ở màn 7 (trước là 11), ${P.bo3} ở màn 9 (trước là Chưa chốt). Cập nhật mục booster, bảng tutorial và thứ tự mở khóa.`)
+      ])))+
     day(t('15 Dec 2026','15/12/2026'),
       ent(t('QA fixes','Sửa theo QA'),ul([
         t(`Removed the details QA found different from the game: the “PERFECT!” title of the win popup, the “House Unlocked!” and “Hidden Unlocked!” popup titles, and the town plaza background (fountain, benches, lamp posts).`,`Bỏ các chi tiết QA thấy khác với game: tiêu đề “PERFECT!” của popup thắng, tiêu đề popup “House Unlocked!” và “Hidden Unlocked!”, và nền quảng trường thị trấn (đài phun nước, ghế đá, đèn đường).`)
